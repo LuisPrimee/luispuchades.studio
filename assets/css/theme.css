@@ -1,0 +1,142 @@
+/* =========================================================
+   theme.css — Luis Puchades | Colorist
+   Capa de estilo sobre main.css (HTML5 UP).
+   Cargar DESPUÉS de main.css en cada página.
+
+   Paleta (solo estos cuatro colores):
+   - Negro dominante ........ #1b1b1b
+   - Negro panel ............ #232323
+   - Morado secundario ...... #5c3a57  (fondos, bordes, overlays)
+   - Azul acento ............ #72959b  (títulos, subtítulos, botones, selección, hover)
+
+   Tipografía:
+   - Cormorant Garamond ..... solo el nombre "Luis Puchades"
+   - DM Sans ................ todo lo demás
+   ========================================================= */
+
+:root {
+	--black:        #1b1b1b;
+	--black-soft:   #232323;
+	--purple:       #5c3a57;
+	--blue:         #72959b;
+	--text:         #ffffff;
+	--text-soft:    rgba(255, 255, 255, 0.72);
+
+	--font-display: "Cormorant Garamond", Georgia, serif;
+	--font-sans:    "DM Sans", Helvetica, Arial, sans-serif;
+}
+
+/* ── Base ───────────────────────────────────────────────── */
+html,
+body,
+#wrapper,
+#main {
+	background-color: var(--black) !important;
+}
+
+body,
+input,
+select,
+textarea,
+button {
+	font-family: var(--font-sans);
+	color: var(--text);
+}
+
+p,
+li {
+	font-family: var(--font-sans);
+	color: var(--text-soft);
+}
+
+h1, h2, h3, h4, h5, h6 {
+	font-family: var(--font-sans);
+	color: var(--text);
+}
+
+/* ── Enlaces ────────────────────────────────────────────── */
+a {
+	color: var(--blue);
+	border-bottom-color: rgba(114, 149, 155, 0.4);
+}
+
+a:hover {
+	color: var(--text);
+	border-bottom-color: transparent;
+}
+
+/* ── Selección de texto ─────────────────────────────────── */
+::selection {
+	background: var(--blue);
+	color: var(--black);
+}
+
+::-moz-selection {
+	background: var(--blue);
+	color: var(--black);
+}
+
+/* ── Botones (acento azul; hover morado) ────────────────── */
+input[type="submit"],
+input[type="reset"],
+input[type="button"],
+button,
+.button {
+	background-color: var(--blue) !important;
+	border-color: var(--blue) !important;
+	color: var(--black) !important;
+}
+
+input[type="submit"]:hover,
+input[type="reset"]:hover,
+input[type="button"]:hover,
+button:hover,
+.button:hover {
+	background-color: var(--purple) !important;
+	border-color: var(--purple) !important;
+	color: var(--text) !important;
+}
+
+/* ── Campos de formulario ───────────────────────────────── */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea,
+select {
+	border-color: rgba(114, 149, 155, 0.5);
+	background-color: transparent;
+	color: var(--text);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+	border-color: var(--blue) !important;
+	box-shadow: 0 0 0 1px var(--blue) !important;
+	outline: none;
+}
+
+/* ── Iconos ─────────────────────────────────────────────── */
+.icon:hover,
+.icon:focus {
+	color: var(--blue) !important;
+}
+
+/* ── Acentos de main.css que usaban el dorado antiguo ───── */
+.major,
+.icon.alt:hover,
+#main .major {
+	color: var(--blue) !important;
+}
+
+/* ── Footer ─────────────────────────────────────────────── */
+#footer {
+	background: var(--black-soft) !important;
+	border-top: solid 1px var(--purple);
+}
+
+/* ── Hero: tipografía del nombre (Cormorant) y del resto (DM Sans) */
+#intro p,
+#intro h1 {
+	font-family: var(--font-sans) !important;
+}

@@ -1,16 +1,19 @@
+Index
+ · HTML
 <!DOCTYPE HTML>
 <html>
 <head>
 	<title>Luis Puchades | Colorist</title>
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-
-	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Source+Sans+Pro:wght@400;700;900&display=swap" rel="stylesheet">
-
+ 
+	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+ 
 	<link rel="stylesheet" href="assets/css/main.css" />
+	<link rel="stylesheet" href="assets/css/theme.css" />
 	<link rel="icon" type="image/x-icon" href="favicon-32x32.png" />
 	<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-
+ 
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-7Y6XCR4B55"></script>
 	<script>
@@ -19,35 +22,14 @@
 		gtag('js', new Date());
 		gtag('config', 'G-7Y6XCR4B55');
 	</script>
-
+ 
 	<style>
-
-		/* ── VARIABLES ────────────────────────────────────────────── */
-		:root {
-			--bg:        #222222;
-			--bg-panel:  #1a1a1a;
-			--accent:    #bb8844;
-			--border:    #eeeeee;
-			--muted:     #8a928a;
-			--font-body: "Cormorant Garamond", Georgia, serif;
-			--font-head: "Source Sans Pro", Helvetica, sans-serif;
-		}
-
-		*, *::before, *::after { box-sizing: border-box; }
-
-		body {
-			font-family: var(--font-body);
-		}
-
-		p, .latest-work-header p {
-			font-family: var(--font-body);
-		}
-
+ 
 		/* ── FONDO GENERAL ──────────────────────────────────────── */
 		#main {
-			background-color: var(--bg) !important;
+			background-color: var(--black) !important;
 		}
-
+ 
 		/* ── NAV — texto directo arriba a la derecha ──────────────── */
 		#top-nav {
 			position: fixed;
@@ -59,10 +41,10 @@
 			gap: 1.75rem;
 			padding: 1.75rem 2.5rem;
 		}
-
+ 
 		#top-nav a {
-			font-family: var(--font-head);
-			font-weight: 900;
+			font-family: var(--font-sans);
+			font-weight: 700;
 			font-size: 0.7rem;
 			letter-spacing: 0.2em;
 			text-transform: uppercase;
@@ -71,25 +53,25 @@
 			border-bottom: none;
 			transition: color 0.2s ease-in-out;
 		}
-
+ 
 		#top-nav a .glyph {
-			color: var(--accent);
+			color: var(--blue);
 			margin-right: 0.4rem;
 		}
-
-		#top-nav a:hover { color: var(--accent); }
-		#top-nav a:hover .glyph { color: var(--accent); }
-
+ 
+		#top-nav a:hover { color: var(--blue); }
+		#top-nav a:hover .glyph { color: var(--blue); }
+ 
 		@media screen and (max-width: 736px) {
 			#top-nav { padding: 1.25rem 1.25rem; gap: 1.1rem; }
 			#top-nav a { font-size: 0.6rem; letter-spacing: 0.12em; }
 		}
-
+ 
 		/* ── HERO — texto arriba a la izquierda, sin título grande ── */
 		#intro {
 			position: relative;
 		}
-
+ 
 		.hero-topleft {
 			position: fixed;
 			top: 1.75rem;
@@ -102,18 +84,20 @@
 			isolation: isolate;
 			mix-blend-mode: difference;
 		}
-
+ 
+		/* Nombre: Cormorant Garamond (única excepción tipográfica) */
 		.hero-topleft .hero-name {
-			font-family: var(--font-body);
+			font-family: var(--font-display);
 			font-weight: 400;
 			font-size: 1.4rem;
 			letter-spacing: 0.02em;
 			text-transform: uppercase;
 			color: #ffffff;
 		}
-
+ 
+		/* Rol: DM Sans */
 		.hero-topleft .hero-role {
-			font-family: var(--font-body);
+			font-family: var(--font-sans);
 			font-style: normal;
 			font-weight: 400;
 			font-size: 0.85rem;
@@ -121,72 +105,72 @@
 			text-transform: uppercase;
 			color: #ffffff;
 		}
-
+ 
 		@media screen and (max-width: 736px) {
 			.hero-topleft { top: 1.25rem; left: 1.25rem; gap: 0.6rem; }
 			.hero-topleft .hero-name { font-size: 1.05rem; }
 			.hero-topleft .hero-role { font-size: 0.65rem; }
 		}
-
+ 
 		/* Flecha minimalista, centrada en la parte baja del hero */
-#intro .actions {
-	position: absolute !important;
-	left: 0;
-	right: 0;
-	bottom: 2rem;
-	width: 100%;
-	margin: 0 !important;
-	padding: 0 !important;
-	display: flex;
-	justify-content: center;
-	transform: none !important;
-	z-index: 10;
-}
-
-#intro .actions li {
-	list-style: none;
-	padding: 0 !important;
-}
-
-.hero-scroll-arrow {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 2.4rem;
-	height: 2.4rem;
-	border: none;
-	background: none;
-	color: rgba(255,255,255,0.75);
-	transition: color 0.2s ease-in-out, transform 0.2s ease-in-out;
-	animation: hero-arrow-bounce 2s ease-in-out infinite;
-}
-
-.hero-scroll-arrow:hover {
-	color: var(--accent);
-}
-
-.hero-scroll-arrow svg {
-	width: 1.4rem;
-	height: 1.4rem;
-	stroke: currentColor;
-	fill: none;
-	stroke-width: 1.5;
-	stroke-linecap: round;
-	stroke-linejoin: round;
-}
-
-@keyframes hero-arrow-bounce {
-	0%, 100% { transform: translateY(0); }
-	50% { transform: translateY(6px); }
-}
-
+		#intro .actions {
+			position: absolute !important;
+			left: 0;
+			right: 0;
+			bottom: 2rem;
+			width: 100%;
+			margin: 0 !important;
+			padding: 0 !important;
+			display: flex;
+			justify-content: center;
+			transform: none !important;
+			z-index: 10;
+		}
+ 
+		#intro .actions li {
+			list-style: none;
+			padding: 0 !important;
+		}
+ 
+		.hero-scroll-arrow {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 2.4rem;
+			height: 2.4rem;
+			border: none;
+			background: none;
+			color: rgba(255,255,255,0.75);
+			transition: color 0.2s ease-in-out, transform 0.2s ease-in-out;
+			animation: hero-arrow-bounce 2s ease-in-out infinite;
+		}
+ 
+		.hero-scroll-arrow:hover {
+			color: var(--blue);
+		}
+ 
+		.hero-scroll-arrow svg {
+			width: 1.4rem;
+			height: 1.4rem;
+			stroke: currentColor;
+			fill: none;
+			stroke-width: 1.5;
+			stroke-linecap: round;
+			stroke-linejoin: round;
+		}
+ 
+		@keyframes hero-arrow-bounce {
+			0%, 100% { transform: translateY(0); }
+			50% { transform: translateY(6px); }
+		}
+ 
 		/* ── LATEST WORK — cuadrícula clicable debajo del hero ────── */
 		#latest-work {
 			max-width: 78rem;
 			margin: 0 auto;
 			padding: 5rem 3rem 6rem;
 		}
-
+ 
 		.latest-work-header {
 			display: flex;
 			align-items: baseline;
@@ -195,19 +179,19 @@
 			gap: 1rem;
 			margin-bottom: 2rem;
 		}
-
+ 
 		.section-eyebrow {
-			font-family: var(--font-head);
-			font-weight: 900;
+			font-family: var(--font-sans);
+			font-weight: 700;
 			font-size: 0.7rem;
 			letter-spacing: 0.25em;
 			text-transform: uppercase;
-			color: var(--accent);
+			color: var(--blue);
 		}
-
+ 
 		.view-all-link {
-			font-family: var(--font-head);
-			font-weight: 900;
+			font-family: var(--font-sans);
+			font-weight: 700;
 			font-size: 0.65rem;
 			letter-spacing: 0.15em;
 			text-transform: uppercase;
@@ -216,16 +200,16 @@
 			border-bottom: none;
 			transition: color 0.2s ease-in-out;
 		}
-
-		.view-all-link:hover { color: var(--accent); }
-
+ 
+		.view-all-link:hover { color: var(--blue); }
+ 
 		/* 3 columnas fijas, banners grandes y casi pegados */
 		.work-grid {
 			display: grid;
 			grid-template-columns: repeat(3, 1fr);
 			gap: 3px;
 		}
-
+ 
 		.work-grid__item {
 			position: relative;
 			aspect-ratio: 1 / 1;
@@ -236,18 +220,19 @@
 			border: none;
 			display: block;
 		}
-
+ 
+		/* Overlay morado (secundario) al hacer hover */
 		.work-grid__item::before {
 			content: "";
 			position: absolute;
 			inset: 0;
-			background: rgba(10,10,10,0.55);
+			background: rgba(92,58,87,0.82);
 			opacity: 0;
 			transition: opacity 0.3s ease-in-out;
 		}
-
+ 
 		.work-grid__item:hover::before { opacity: 1; }
-
+ 
 		/* Título y subtítulo centrados, solo visibles al hover */
 		.work-grid__title {
 			position: absolute;
@@ -259,8 +244,8 @@
 			justify-content: center;
 			text-align: center;
 			padding: 1rem;
-			font-family: var(--font-body);
-			font-weight: 400;
+			font-family: var(--font-sans);
+			font-weight: 500;
 			font-size: 1.35rem;
 			letter-spacing: 0.03em;
 			text-transform: none;
@@ -269,59 +254,59 @@
 			transform: scale(0.96);
 			transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
 		}
-
+ 
 		.work-grid__item:hover .work-grid__title {
 			opacity: 1;
 			transform: scale(1);
 		}
-
+ 
 		.work-grid__title span {
 			display: block;
-			font-family: var(--font-head);
+			font-family: var(--font-sans);
 			font-weight: 700;
 			font-size: 0.7rem;
 			font-style: normal;
 			letter-spacing: 0.15em;
 			text-transform: uppercase;
-			color: var(--accent);
+			color: var(--blue);
 			margin-top: 0.55rem;
 		}
-
+ 
 		@media screen and (max-width: 736px) {
 			#latest-work { padding: 3.5rem 1.5rem 4rem; }
 			.work-grid { grid-template-columns: repeat(2, 1fr); }
 		}
-
+ 
 		@media screen and (max-width: 480px) {
 			.work-grid { grid-template-columns: 1fr; }
 		}
-
+ 
 		/* ── CLIENTS — franja arriba del footer ────────────────── */
 		#clients {
 			max-width: 100%;
 			margin: 0;
 			padding: 2rem 0 1.5rem;
-			border-top: solid 1px rgba(255,255,255,0.08);
+			border-top: solid 1px var(--purple);
 			overflow: hidden;
 		}
-
+ 
 		.clients-label {
 			text-align: center;
-			font-family: var(--font-head);
-			font-weight: 900;
+			font-family: var(--font-sans);
+			font-weight: 700;
 			font-size: 0.6rem;
 			letter-spacing: 0.3em;
 			text-transform: uppercase;
-			color: var(--muted);
+			color: var(--blue);
 			margin: 0 0 1.5rem 0;
 		}
-
+ 
 		.clients-marquee {
 			overflow: hidden;
 			-webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 			mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 		}
-
+ 
 		.clients-track {
 			display: flex;
 			align-items: center;
@@ -329,29 +314,29 @@
 			width: max-content;
 			animation: clients-scroll 22s linear infinite;
 		}
-
+ 
 		.clients-track span {
-			font-family: var(--font-head);
-			font-weight: 900;
+			font-family: var(--font-sans);
+			font-weight: 700;
 			font-size: 0.85rem;
 			letter-spacing: 0.15em;
 			text-transform: uppercase;
 			color: rgba(255,255,255,0.4);
 			white-space: nowrap;
 		}
-
+ 
 		@keyframes clients-scroll {
 			from { transform: translateX(0); }
 			to   { transform: translateX(-50%); }
 		}
-
+ 
 		/* ── FOOTER ─────────────────────────────────────────────── */
 		#footer {
-			background: var(--bg-panel) !important;
-			border-top: none;
+			background: var(--black-soft) !important;
+			border-top: solid 1px var(--purple);
 			width: 100%;
 		}
-
+ 
 		.footer-row {
 			width: 100%;
 			max-width: none;
@@ -363,23 +348,23 @@
 			gap: 16px;
 			flex-wrap: wrap;
 		}
-
+ 
 		.footer-left p {
 			margin: 0;
-			font-family: var(--font-body);
-			font-size: 1.4rem;
+			font-family: var(--font-sans);
+			font-size: 1.1rem;
 			font-weight: 400;
 			color: #ffffff !important;
 		}
 		.footer-left p a { color: #ffffff !important; border-bottom-color: rgba(255,255,255,0.35) !important; }
-		.footer-left p a:hover { color: var(--accent) !important; }
-
+		.footer-left p a:hover { color: var(--blue) !important; }
+ 
 		.footer-right {
 			display: flex;
 			align-items: center;
 			gap: 1.25rem;
 		}
-
+ 
 		.footer-right ul.icons.alt { display: flex; gap: 12px; list-style: none; margin: 0; padding: 0; }
 		.footer-right ul.icons.alt li .icon:before { display: none; }
 		.footer-right ul.icons.alt li a {
@@ -395,44 +380,42 @@
 			transition: color 0.2s ease-in-out, filter 0.2s ease-in-out;
 		}
 		.footer-right ul.icons.alt li a:hover {
-			color: var(--accent);
-			filter: drop-shadow(0 0 6px rgba(187,136,68,0.65));
+			color: var(--blue);
+			filter: drop-shadow(0 0 6px rgba(114,149,155,0.65));
 		}
 		.footer-right ul.icons.alt li a svg { width: 1.3rem; height: 1.3rem; fill: currentColor; }
-
+ 
 		/* ── BOTÓN "HIRE ME" DE CONTRA ──────────────────────────────
 		   Widget de terceros (iframe): no podemos tocar sus colores
-		   internos con CSS, pero sí reducirlo con transform: scale()
-		   y usar su tema oscuro (data-theme="dark") para que no
-		   desentone con el resto de la web.
+		   internos con CSS, pero sí reducirlo con transform: scale().
 		*/
 		.contra-embed-wrap {
 			transform: scale(0.72);
 			transform-origin: center right;
 			line-height: 0;
 		}
-
+ 
 		@media screen and (max-width: 736px) {
 			.contra-embed-wrap { transform: scale(0.62); }
 		}
-
+ 
 		@media screen and (max-width: 736px) {
 			.footer-row { flex-direction: column; align-items: flex-start; gap: 14px; padding: 1.25rem 1.5rem !important; }
 			.footer-right { width: 100%; justify-content: space-between; }
 		}
-
+ 
 	</style>
 </head>
-
+ 
 <body class="is-preload">
 	<div id="wrapper" class="fade-in">
-
+ 
 		<!-- Texto arriba a la izquierda: nombre + rol -->
 		<div class="hero-topleft">
 			<span class="hero-name">Luis Puchades</span>
 			<span class="hero-role">Colorist</span>
 		</div>
-
+ 
 		<!-- ══════════════════════════════════════════════════════
 		     HERO — vídeo, overlay y flecha; sin título grande ni frase
 		════════════════════════════════════════════════════════ -->
@@ -441,7 +424,7 @@
 				<source src="videos/heroweb2_1920compressed.mp4" type="video/mp4">
 			</video>
 			<div class="intro-overlay"></div>
-
+ 
 			<ul class="actions">
 				<li>
 					<a href="#latest-work" class="hero-scroll-arrow scrolly" aria-label="Bajar">
@@ -450,7 +433,7 @@
 				</li>
 			</ul>
 		</div>
-
+ 
 		<!-- ══════════════════════════════════════════════════════
 		     NAV — arriba a la derecha
 		════════════════════════════════════════════════════════ -->
@@ -459,7 +442,7 @@
 			<a href="bio.html"><span class="glyph">·</span>Bio</a>
 			<a href="contact.html"><span class="glyph">◇</span>Contact</a>
 		</nav>
-
+ 
 		<!-- ══════════════════════════════════════════════════════
 		     LATEST WORK — cuadrícula, título solo al hover
 		════════════════════════════════════════════════════════ -->
@@ -468,54 +451,52 @@
 				<span class="section-eyebrow">Latest Work</span>
 				<a href="work.html" class="view-all-link">View all work →</a>
 			</div>
-
+ 
 			<div class="work-grid">
-
+ 
 				<a href="/work/color-grading/goldensand.html" class="work-grid__item" data-category="color-grading" style="background-image:url('/images/goldensandos.jpg');">
-						<span class="work-grid__title">Golden Sand<span>Color Grading</span></span>
-					</a>
-
-
-						<a href="/work/color-grading/field.html" class="work-grid__item" data-category="color-grading" style="background-image:url('/images/fieldportada.jpg');">
-						<span class="work-grid__title">Field<span>Color Grading</span></span>
-					</a>
-
-
-					<a href="/work/color-grading/redtopink.html" class="work-grid__item" data-category="spec-ads" style="background-image:url('/images/redtopink.jpg');">
-						<span class="work-grid__title">RedToPink<span>Color Grading</span></span>
-					</a>
-				
-						<a href="/work/spec-ads/jaquemusspecad.html" class="work-grid__item" data-category="spec-ads" style="background-image:url('/images/jaquemuspecad3_1.13.1.jpg');">
-						<span class="work-grid__title">Jaquemus SS26<span>Spec Ad</span></span>
-					</a>
-
+					<span class="work-grid__title">Golden Sand<span>Color Grading</span></span>
+				</a>
+ 
+				<a href="/work/color-grading/field.html" class="work-grid__item" data-category="color-grading" style="background-image:url('/images/fieldportada.jpg');">
+					<span class="work-grid__title">Field<span>Color Grading</span></span>
+				</a>
+ 
+				<a href="/work/color-grading/redtopink.html" class="work-grid__item" data-category="spec-ads" style="background-image:url('/images/redtopink.jpg');">
+					<span class="work-grid__title">RedToPink<span>Color Grading</span></span>
+				</a>
+ 
+				<a href="/work/spec-ads/jaquemusspecad.html" class="work-grid__item" data-category="spec-ads" style="background-image:url('/images/jaquemuspecad3_1.13.1.jpg');">
+					<span class="work-grid__title">Jaquemus SS26<span>Spec Ad</span></span>
+				</a>
+ 
 				<a href="/work/spec-ads/zaraspecad.html" class="work-grid__item" data-category="spec-ads" style="background-image:url('/images/stillzaraspecad2.jpg');">
-						<span class="work-grid__title">Woman Studio Collection<span>Spec Ad</span></span>
-					</a>
-
+					<span class="work-grid__title">Woman Studio Collection<span>Spec Ad</span></span>
+				</a>
+ 
 				<a href="/work/spec-ads/specyveslaurent.html" class="work-grid__item" data-category="spec-ads" style="background-image:url('/images/YSLspecad1.jpg');">
-						<span class="work-grid__title">Pour Homme<span>Spec Ad</span></span>
-					</a>
-			
-						<a href="/work/spec-ads/diorstanbul.html" class="work-grid__item" data-category="spec-ads" style="background-image:url('/images/diorspecad1.jpg');">
-						<span class="work-grid__title">Dior Instanbul<span>Spec Ad</span></span>
-					</a>
-
+					<span class="work-grid__title">Pour Homme<span>Spec Ad</span></span>
+				</a>
+ 
+				<a href="/work/spec-ads/diorstanbul.html" class="work-grid__item" data-category="spec-ads" style="background-image:url('/images/diorspecad1.jpg');">
+					<span class="work-grid__title">Dior Instanbul<span>Spec Ad</span></span>
+				</a>
+ 
 				<a href="work/spec-ads/spec1adolf.html" class="work-grid__item" style="background-image:url('images/adolfoportada.jpg');">
 					<span class="work-grid__title">Adolfo Dominguez<span>Spec Ad</span></span>
 				</a>
-
-					<a href="/work/color-grading/b-a_02.html" class="work-grid__item" data-category="color-grading" style="background-image:url('/images/capturab-a2_2.2.1.jpg');">
-						<span class="work-grid__title">Purple Mountains<span>Color Grading</span></span>
-					</a>
-
-					<a href="/work/color-grading/b-a_03.html" class="work-grid__item" data-category="color-grading" style="background-image:url('/images/capturab-a3_1.5.1.jpg');">
-						<span class="work-grid__title">Forest Couple<span>Color Grading</span></span>
-					</a>
-
+ 
+				<a href="/work/color-grading/b-a_02.html" class="work-grid__item" data-category="color-grading" style="background-image:url('/images/capturab-a2_2.2.1.jpg');">
+					<span class="work-grid__title">Purple Mountains<span>Color Grading</span></span>
+				</a>
+ 
+				<a href="/work/color-grading/b-a_03.html" class="work-grid__item" data-category="color-grading" style="background-image:url('/images/capturab-a3_1.5.1.jpg');">
+					<span class="work-grid__title">Forest Couple<span>Color Grading</span></span>
+				</a>
+ 
 			</div>
 		</section>
-
+ 
 		<!-- CLIENTS -->
 		<section id="clients">
 			<p class="clients-label">Clients</p>
@@ -536,7 +517,7 @@
 				</div>
 			</div>
 		</section>
-
+ 
 		<footer id="footer">
 			<div class="footer-row">
 				<div class="footer-left">
@@ -544,7 +525,7 @@
 				</div>
 				<div class="footer-right">
 					<div class="contra-embed-wrap">
-						<div class="contra-hire-me-button" data-analyticsUserId="b9a682ad-0371-4776-b1c2-3c5a151c9375" data-theme="light" data-username="luis_puchades_bmv7gvit"></div>
+						<div class="contra-hire-me-button" data-analyticsUserId="b9a682ad-0371-4776-b1c2-3c5a151c9375" data-theme="dark" data-username="luis_puchades_bmv7gvit"></div>
 					</div>
 					<ul class="icons alt">
 						<li>
@@ -567,7 +548,7 @@
 			</div>
 		</footer>
 	</div>
-
+ 
 	<script src="assets/js/jquery.min.js"></script>
 	<script src="assets/js/jquery.scrollex.min.js"></script>
 	<script src="assets/js/jquery.scrolly.min.js"></script>
@@ -575,8 +556,9 @@
 	<script src="assets/js/breakpoints.min.js"></script>
 	<script src="assets/js/util.js"></script>
 	<script src="assets/js/main.js"></script>
-
+ 
 	<script async src="https://contra.com/static/embed/sdk.js" charset="utf-8"></script>
-
+ 
 </body>
 </html>
+ 

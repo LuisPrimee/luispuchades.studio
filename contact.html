@@ -567,55 +567,50 @@
 			text-align: center;
 		}
 
-		.email-copy {
+		.email-copy,
+		.email-copy:hover,
+		.email-copy:focus,
+		.email-copy:active {
 			display: inline-block;
-			background: none;
-			border: none;
-			border-bottom: dotted 2px rgba(255,255,255,0.35);
-			padding: 0 0 0.15rem;
+			height: auto !important;
+			min-width: 0 !important;
+			background: none !important;
+			background-color: transparent !important;
+			border: none !important;
+			box-shadow: none !important;
+			border-radius: 0 !important;
+			padding: 0 !important;
 			cursor: pointer;
 			font-family: var(--font-sans);
 			font-weight: 400;
 			font-size: 2.6rem;
 			line-height: 1.3;
-			letter-spacing: 0;
-			color: #ffffff;
+			letter-spacing: 0 !important;
+			text-transform: none !important;
+			color: #ffffff !important;
 			overflow-wrap: anywhere;
 			-webkit-appearance: none;
 			appearance: none;
-			transition: color 0.2s ease-in-out, border-color 0.2s ease-in-out;
-		}
-
-		.email-copy:hover,
-		.email-copy:focus-visible {
-			color: var(--purple);
-			border-bottom-color: var(--purple);
-		}
-
-		.email-copy:focus-visible {
-			outline: 2px solid #ffffff;
-			outline-offset: 6px;
+			outline: none;
+			-webkit-tap-highlight-color: transparent;
 		}
 
 		.email-hint {
 			display: block;
-			margin-top: 0.9rem;
+			margin-top: 0.6rem;
 			font-family: var(--font-sans);
 			font-weight: 700;
 			font-size: 0.6rem;
 			letter-spacing: 0.2em;
 			text-transform: uppercase;
-			color: var(--text-soft);
+			color: #ffffff;
 			line-height: 1.6;
-			min-height: 1em;
-			transition: color 0.2s ease-in-out;
+			min-height: 1.6em;
 		}
-
-		.email-hint.is-copied { color: var(--blue); }
 
 		@media screen and (max-width: 736px) {
 			#email-block { padding: 2rem 1.5rem 0; }
-			.email-copy { font-size: 1.35rem; }
+			.email-copy, .email-copy:hover, .email-copy:focus, .email-copy:active { font-size: 1.35rem; }
 			.email-hint { font-size: 0.5rem; }
 		}
 
@@ -649,7 +644,7 @@
 	<!-- CORREO GRANDE (pulsar para copiar) -->
 	<section id="email-block">
 		<button type="button" class="email-copy" id="email-copy" data-email="puchadesluis@gmail.com" aria-label="Copiar correo puchadesluis@gmail.com">puchadesluis@gmail.com</button>
-		<span class="email-hint" id="email-hint" role="status" aria-live="polite">Click to copy</span>
+		<span class="email-hint" id="email-hint" role="status" aria-live="polite"></span>
 	</section>
 
 	<!-- CALENDARIO DE RESERVAS -->
@@ -716,17 +711,12 @@
 			if (!btn || !hint) return;
 
 			var email = btn.getAttribute('data-email');
-			var idle  = 'Click to copy';
 			var timer;
 
-			function showCopied(ok) {
-				hint.textContent = ok ? 'Copied!' : 'Could not copy';
-				hint.classList.toggle('is-copied', ok);
+			function showCopied() {
+				hint.textContent = 'Copied!';
 				clearTimeout(timer);
-				timer = setTimeout(function () {
-					hint.textContent = idle;
-					hint.classList.remove('is-copied');
-				}, 2000);
+				timer = setTimeout(function () { hint.textContent = ''; }, 2000);
 			}
 
 			function fallbackCopy() {
@@ -741,13 +731,13 @@
 				var ok = false;
 				try { ok = document.execCommand('copy'); } catch (e) {}
 				document.body.removeChild(ta);
-				showCopied(ok);
+				if (ok) showCopied();
 			}
 
 			btn.addEventListener('click', function () {
 				if (navigator.clipboard && window.isSecureContext) {
 					navigator.clipboard.writeText(email).then(
-						function () { showCopied(true); },
+						showCopied,
 						fallbackCopy
 					);
 				} else {

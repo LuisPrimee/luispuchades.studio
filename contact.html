@@ -1,49 +1,38 @@
 <!DOCTYPE HTML>
 <html>
 <head>
-	<title>Contact | Luis Puchades </title>
+	<title>Contact | Luis Puchades</title>
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 
-	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Source+Sans+Pro:wght@400;700;900&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 
 	<link rel="stylesheet" href="assets/css/main.css" />
-	<link rel="icon" type="image/x-icon" href="favicon-32x32.png" />
+	<link rel="stylesheet" href="assets/css/theme.css" />
+	<link rel="icon" type="image/jpeg" href="favicon.jpg" />
 	<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
+
 	<style>
 
-		/* ── VARIABLES ──────────────────────────────────────────────── */
 		:root {
-			--bg:        #222222;
-			--bg-panel:  #1a1a1a;
-			--accent:    #bb8844;
-			--border:    #eeeeee;
-			--muted:     #8a928a;
-			--font-body: "Cormorant Garamond", Georgia, serif;
-			--font-head: "Source Sans Pro", Helvetica, sans-serif;
-
 			/*
-				── CÓMO PONER TU PROPIA IMAGEN ──
-				1) Copia tu foto a assets/images/contact-bg.jpg
-				2) Cambia la línea de abajo por:
-				   --hero-image: url("assets/images/contact-bg.jpg");
-				El vectorscopio se queda encima como capa, funciona con o sin foto.
+				── IMAGEN DEL PANEL IZQUIERDO ──
+				Cambia la ruta si la foto está en otro sitio.
 			*/
 			--hero-image: url("images/pizarra.jpg");
 		}
 
-		/* ── BASE ───────────────────────────────────────────────────── */
 		*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 		html, body { height: 100%; }
 
 		body {
-			background-color: var(--bg);
-			font-family: var(--font-body);
-			font-weight: 300;
+			background-color: var(--black);
+			font-family: var(--font-sans);
+			font-weight: 400;
 			font-size: 1rem;
 			line-height: 2.1;
-			color: var(--muted);
+			color: var(--text-soft);
 		}
 
 		html { font-size: 17pt; }
@@ -52,58 +41,48 @@
 		@media screen and (max-width:  360px) { html { font-size: 11pt; } }
 
 		h1, h2, h3 {
-			font-family: var(--font-head);
-			font-weight: 900;
-			letter-spacing: 0.075em;
+			font-family: var(--font-sans);
+			font-weight: 700;
+			letter-spacing: 0.04em;
 			text-transform: uppercase;
 			color: #ffffff;
 		}
 
 		a {
-			color: var(--accent);
+			color: var(--blue);
 			text-decoration: none;
-			border-bottom: dotted 1px rgba(187,136,68,0.4);
+			border-bottom: dotted 1px rgba(114,149,155,0.4);
 			transition: color 0.2s ease-in-out, border-color 0.2s ease-in-out;
 		}
-		a:hover { border-bottom-color: transparent; }
+		a:hover { border-bottom-color: transparent; color: var(--purple); }
 
-		/* ── IDENTIDAD arriba a la izquierda — vuelve al inicio ──── */
+		/* ── LP. arriba a la izquierda, vuelve al inicio ──────────── */
 		.hero-topleft {
 			position: fixed;
 			top: 1.75rem;
 			left: 2.5rem;
 			z-index: 10000;
-			display: flex;
-			align-items: baseline;
-			gap: 0.9rem;
 			line-height: 1;
+			isolation: isolate;
+			mix-blend-mode: difference;
 			text-decoration: none;
+			border-bottom: none;
 		}
 
-		.hero-topleft .hero-name {
-			font-family: var(--font-body);
+		.hero-logo {
+			font-family: var(--font-display);
 			font-weight: 400;
 			font-size: 1.4rem;
 			letter-spacing: 0.02em;
 			text-transform: uppercase;
 			color: #ffffff;
-			transition: color 0.2s ease-in-out;
 		}
 
-		.hero-topleft .hero-role {
-			font-family: var(--font-body);
-			font-weight: 400;
-			font-size: 0.85rem;
-			letter-spacing: 0.08em;
-			text-transform: uppercase;
-			color: rgba(255,255,255,0.6);
-			transition: color 0.2s ease-in-out;
+		@media screen and (min-width: 737px) {
+			.hero-topleft:hover .hero-logo { box-shadow: 0 0 0 1px rgba(92,58,87,0.9), 0 0 14px 4px rgba(92,58,87,0.45); }
 		}
 
-		.hero-topleft:hover .hero-name,
-		.hero-topleft:hover .hero-role { color: var(--accent); }
-
-		/* ── NAV — texto directo arriba a la derecha ───────────────── */
+		/* ── NAV — texto directo arriba a la derecha ──────────────── */
 		#top-nav {
 			position: fixed;
 			top: 0;
@@ -116,8 +95,8 @@
 		}
 
 		#top-nav a {
-			font-family: var(--font-head);
-			font-weight: 900;
+			font-family: var(--font-sans);
+			font-weight: 700;
 			font-size: 0.7rem;
 			letter-spacing: 0.2em;
 			text-transform: uppercase;
@@ -127,14 +106,11 @@
 			transition: color 0.2s ease-in-out;
 		}
 
-		#top-nav a .glyph { color: var(--accent); margin-right: 0.4rem; }
-		#top-nav a:hover { color: var(--accent); }
-		#top-nav a:hover .glyph { color: var(--accent); }
+		#top-nav a:hover { color: var(--purple); }
 
 		@media screen and (max-width: 736px) {
-			.hero-topleft { top: 1.25rem; left: 1.25rem; gap: 0.6rem; }
-			.hero-topleft .hero-name { font-size: 1.05rem; }
-			.hero-topleft .hero-role { font-size: 0.65rem; }
+			.hero-topleft { top: 1.25rem; left: 1.25rem; }
+			.hero-logo { font-size: 1.05rem; }
 			#top-nav { padding: 1.25rem 1.25rem; gap: 1.1rem; }
 			#top-nav a { font-size: 0.6rem; letter-spacing: 0.12em; }
 		}
@@ -150,7 +126,7 @@
 		#visual-panel {
 			position: relative;
 			background-image:
-				linear-gradient(180deg, rgba(20,20,20,0.2) 0%, rgba(20,20,20,0.9) 100%),
+				linear-gradient(180deg, rgba(27,27,27,0.2) 0%, rgba(27,27,27,0.9) 100%),
 				var(--hero-image);
 			background-size: cover;
 			background-position: center;
@@ -176,7 +152,7 @@
 			pointer-events: none;
 		}
 
-		/* Vectorscopio: SVG de fondo, esquina superior derecha */
+		/* Vectorscopio: esquina superior derecha */
 		.vectorscope {
 			position: absolute;
 			top: 2.5rem;
@@ -202,20 +178,20 @@
 		}
 
 		.vectorscope .target-label {
-			font-family: 'Source Sans Pro', Helvetica, sans-serif;
+			font-family: var(--font-sans);
 			font-size: 8px;
-			font-weight: 900;
+			font-weight: 700;
 			letter-spacing: 0.05em;
 			fill: rgba(255,255,255,0.55);
 		}
 
 		.visual-eyebrow {
-			font-family: var(--font-head);
-			font-weight: 900;
+			font-family: var(--font-sans);
+			font-weight: 700;
 			font-size: 0.65rem;
 			letter-spacing: 0.15em;
 			text-transform: uppercase;
-			color: var(--accent);
+			color: var(--blue);
 			margin-bottom: 1rem;
 			position: relative;
 			z-index: 1;
@@ -246,7 +222,7 @@
 
 		/* Panel formulario */
 		#form-panel {
-			background: var(--bg-panel);
+			background: var(--black-soft);
 			display: flex;
 			align-items: center;
 			padding: 4rem 3.5rem;
@@ -274,17 +250,17 @@
 		}
 
 		.form-group label {
-			font-family: var(--font-head);
-			font-weight: 900;
+			font-family: var(--font-sans);
+			font-weight: 700;
 			font-size: 0.65rem;
 			letter-spacing: 0.075em;
 			text-transform: uppercase;
-			color: var(--muted);
+			color: var(--text-soft);
 			margin-bottom: 0.5rem;
 			transition: color 0.2s ease-in-out;
 		}
 
-		.form-group:focus-within label { color: var(--accent); }
+		.form-group:focus-within label { color: var(--blue); }
 
 		.form-group input,
 		.form-group textarea {
@@ -292,9 +268,9 @@
 			border: none;
 			border-bottom: solid 1px rgba(255,255,255,0.28);
 			color: #ffffff;
-			font-family: var(--font-body);
+			font-family: var(--font-sans);
 			font-size: 0.95rem;
-			font-weight: 300;
+			font-weight: 400;
 			padding: 0.65rem 0.1rem;
 			outline: none;
 			transition: border-color 0.2s ease-in-out;
@@ -304,12 +280,12 @@
 
 		.form-group input::placeholder,
 		.form-group textarea::placeholder {
-			color: rgba(138,146,154,0.55);
+			color: rgba(255,255,255,0.4);
 		}
 
 		.form-group input:focus,
 		.form-group textarea:focus {
-			border-color: var(--accent);
+			border-color: var(--blue);
 		}
 
 		.form-group textarea {
@@ -318,8 +294,7 @@
 			line-height: 1.7;
 		}
 
-		/* Honeypot: oculto visualmente, pero presente en el DOM para que
-		   los bots lo rellenen. Un humano nunca lo ve ni lo toca. */
+		/* Honeypot: oculto para humanos, los bots lo rellenan */
 		.form-honey {
 			position: absolute !important;
 			left: -9999px !important;
@@ -332,25 +307,27 @@
 			display: inline-flex;
 			align-items: center;
 			gap: 0.6rem;
-			font-family: var(--font-head);
-			font-weight: 900;
+			font-family: var(--font-sans);
+			font-weight: 700;
 			font-size: 0.68rem;
 			letter-spacing: 0.075em;
 			text-transform: uppercase;
-			color: #171717;
-			background: var(--accent);
-			border: solid 2px var(--accent);
+			color: var(--black);
+			background: var(--blue);
+			border: solid 2px var(--blue);
 			padding: 0.8rem 2.1rem;
 			cursor: pointer;
 			transition: background-color 0.2s ease-in-out,
 			            border-color 0.2s ease-in-out,
-			            filter 0.2s ease-in-out;
+			            color 0.2s ease-in-out;
 			margin-top: 1.25rem;
 		}
 
 		.btn-submit:hover,
 		.btn-submit:focus-visible {
-			filter: brightness(1.15);
+			background: var(--purple);
+			border-color: var(--purple);
+			color: #ffffff;
 		}
 
 		.btn-submit:focus-visible {
@@ -358,58 +335,98 @@
 			outline-offset: 3px;
 		}
 
-			/* ── FOOTER ─────────────────────────────────────────────── */
-			#footer {
-				background: var(--bg-panel) !important;
-				border-top: none;
-				width: 100%;
-			}
+		/* ── CALENDARIO DE RESERVAS (Google Calendar) ─────────────── */
+		#booking {
+			max-width: 72rem;
+			margin: 0 auto;
+			padding: 5rem 3rem 4rem;
+		}
 
-			.footer-row {
-				width: 100%;
-				max-width: none;
-				margin: 0;
-				padding: 0.9rem 2.5rem !important;
-				display: flex;
-				justify-content: space-between;
-				align-items: center;
-				gap: 16px;
-				flex-wrap: wrap;
-			}
+		#booking h2 {
+			font-size: 1.6rem;
+			margin-bottom: 0.5rem;
+		}
 
-			.footer-left p {
-				margin: 0;
-				font-family: var(--font-body);
-				font-size: 1.4rem;
-				font-weight: 400;
-				color: #ffffff !important;
-			}
-			.footer-left p a { color: #ffffff !important; border-bottom-color: rgba(255,255,255,0.35) !important; }
-			.footer-left p a:hover { color: var(--accent) !important; }
+		#booking .booking-intro {
+			font-size: 0.95rem;
+			color: var(--text-soft);
+			margin-bottom: 2rem;
+		}
 
-			.footer-right ul.icons.alt { display: flex; gap: 12px; list-style: none; margin: 0; padding: 0; }
-			.footer-right ul.icons.alt li .icon:before { display: none; }
-			.footer-right ul.icons.alt li a {
-				display: inline-flex;
-				align-items: center;
-				justify-content: center;
-				width: 2rem;
-				height: 2rem;
-				border: none;
-				background: none;
-				border-radius: 0;
-				color: #ffffff;
-				transition: color 0.2s ease-in-out, filter 0.2s ease-in-out;
-			}
-			.footer-right ul.icons.alt li a:hover {
-				color: var(--accent);
-				filter: drop-shadow(0 0 6px rgba(187,136,68,0.65));
-			}
-			.footer-right ul.icons.alt li a svg { width: 1.3rem; height: 1.3rem; fill: currentColor; }
+		.booking-frame {
+			display: block;
+			width: 100%;
+			height: 720px;
+			border: none;
+			background: transparent;
+		}
 
-			@media screen and (max-width: 736px) {
-				.footer-row { flex-direction: column; align-items: flex-start; gap: 14px; padding: 1.25rem 1.5rem !important; }
-			}
+		@media screen and (max-width: 736px) {
+			#booking { padding: 3.5rem 1.5rem 3rem; }
+			.booking-frame { height: 640px; }
+		}
+
+		/* ── FOOTER ─────────────────────────────────────────────── */
+		#footer {
+			background: var(--black-soft) !important;
+			border-top: none;
+			width: 100%;
+		}
+
+		.footer-row {
+			width: 100%;
+			max-width: none;
+			margin: 0;
+			padding: 0.9rem 2.5rem !important;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			gap: 16px;
+			flex-wrap: wrap;
+		}
+
+		.footer-left p {
+			margin: 0;
+			font-family: var(--font-sans);
+			font-size: 1.1rem;
+			font-weight: 400;
+			color: #ffffff !important;
+		}
+		.footer-left p a { color: #ffffff !important; border-bottom-color: rgba(255,255,255,0.35) !important; }
+		.footer-left p a:hover { color: var(--purple) !important; }
+
+		.footer-right {
+			display: flex;
+			align-items: center;
+			gap: 1.25rem;
+		}
+
+		.footer-right ul.icons.alt { display: flex; gap: 12px; list-style: none; margin: 0; padding: 0; }
+		.footer-right ul.icons.alt li .icon:before { display: none; }
+		.footer-right ul.icons.alt li a {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 2rem;
+			height: 2rem;
+			border: none;
+			background: none;
+			border-radius: 0;
+			color: #ffffff;
+			transition: color 0.2s ease-in-out, filter 0.2s ease-in-out;
+		}
+		.footer-right ul.icons.alt li a:hover {
+			color: var(--purple) !important;
+			filter: drop-shadow(0 0 6px rgba(92,58,87,0.9));
+		}
+		.footer-right ul.icons.alt li a svg { width: 1.3rem; height: 1.3rem; fill: currentColor; }
+
+		/* Widget de Contra: reducido con transform en escritorio */
+		.contra-embed-wrap {
+			transform: scale(0.72);
+			transform-origin: center right;
+			line-height: 0;
+		}
 
 		/* ── ANIMACIONES ────────────────────────────────────────────── */
 		@keyframes fadeUp {
@@ -435,44 +452,46 @@
 
 		@media screen and (max-width: 480px) {
 			.form-row { grid-template-columns: 1fr; }
-			.footer-row { flex-direction: column; align-items: flex-start; gap: 14px; padding: 1.25rem 1.5rem !important; }
-		}
-			/* ── BOTÓN "HIRE ME" DE CONTRA ──────────────────────────────
-		   Widget de terceros (iframe): no podemos tocar sus colores
-		   internos con CSS, pero sí reducirlo con transform: scale()
-		   y usar su tema oscuro (data-theme="dark") para que no
-		   desentone con el resto de la web.
-		*/
-		.contra-embed-wrap {
-			transform: scale(0.72);
-			transform-origin: center right;
-			line-height: 0;
 		}
 
 		@media screen and (max-width: 736px) {
-			.contra-embed-wrap { transform: scale(0.62); }
+			.contra-embed-wrap { transform: none; zoom: 0.62; }
+			.footer-row { flex-direction: column; align-items: flex-start; gap: 1.25rem; padding: 1.25rem 1.5rem !important; }
+			.footer-right { width: 100%; flex-direction: column; align-items: flex-start; gap: 1rem; }
+			.footer-right ul.icons.alt { flex-shrink: 0; gap: 1.1rem; }
+			.footer-right ul.icons.alt li a { width: 2.4rem; height: 2.4rem; }
+		}
+
+	
+		/* ── LP. en círculo: el hover solo añade halo morado, las letras no cambian ── */
+		.hero-logo {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 2.8rem;
+			height: 2.8rem;
+			border-radius: 50%;
+			transition: box-shadow 0.3s ease-in-out;
 		}
 
 		@media screen and (max-width: 736px) {
-			.footer-row { flex-direction: column; align-items: flex-start; gap: 14px; padding: 1.25rem 1.5rem !important; }
-			.footer-right { width: 100%; justify-content: space-between; }
+			.hero-logo { width: 2.4rem; height: 2.4rem; }
 		}
 
 	</style>
 </head>
 <body>
 
-	<!-- IDENTIDAD — vuelve al inicio -->
+	<!-- LP. arriba a la izquierda, vuelve al inicio -->
 	<a href="index.html" class="hero-topleft">
-		<span class="hero-name">Luis Puchades</span>
-		<span class="hero-role">Colorist</span>
+		<span class="hero-logo">LP.</span>
 	</a>
 
 	<!-- NAV -->
 	<nav id="top-nav" aria-label="Menú principal">
-		<a href="work.html"><span class="glyph">►</span>Work</a>
-		<a href="bio.html"><span class="glyph">·</span>Bio</a>
-		<a href="contact.html"><span class="glyph">◇</span>Contact</a>
+		<a href="work.html">Work</a>
+		<a href="bio.html">Bio</a>
+		<a href="contact.html">Contact</a>
 	</nav>
 
 	<div id="split">
@@ -480,7 +499,7 @@
 		<!-- PANEL IMAGEN + VECTORSCOPIO -->
 		<div id="visual-panel">
 
-			<!-- Vectorscopio: círculo con los 6 puntos de crominancia estándar (R/Mg/B/Cy/G/Yl) -->
+			<!-- Vectorscopio: los 6 puntos de crominancia estándar (R, Mg, B, Cy, G, Yl) -->
 			<svg class="vectorscope" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
 				<circle class="ring" cx="110" cy="110" r="100" />
 				<circle class="ring" cx="110" cy="110" r="66" />
@@ -488,22 +507,16 @@
 				<line class="axis" x1="10" y1="110" x2="210" y2="110" />
 				<line class="axis" x1="110" y1="10" x2="110" y2="210" />
 
-				<!-- R -->
 				<circle class="target" cx="188" cy="70" r="5" fill="#ff4d4d" />
 				<text class="target-label" x="196" y="73">R</text>
-				<!-- Mg -->
 				<circle class="target" cx="168" cy="188" r="5" fill="#ff4dd8" />
 				<text class="target-label" x="176" y="192">MG</text>
-				<!-- B -->
 				<circle class="target" cx="52" cy="188" r="5" fill="#4d6bff" />
 				<text class="target-label" x="30" y="200" text-anchor="end">B</text>
-				<!-- Cy -->
 				<circle class="target" cx="32" cy="70" r="5" fill="#4de0ff" />
 				<text class="target-label" x="8" y="66" text-anchor="end">CY</text>
-				<!-- G -->
 				<circle class="target" cx="52" cy="32" r="5" fill="#4dff88" />
 				<text class="target-label" x="30" y="24" text-anchor="end">G</text>
-				<!-- Yl -->
 				<circle class="target" cx="168" cy="32" r="5" fill="#f5e642" />
 				<text class="target-label" x="176" y="24">YL</text>
 			</svg>
@@ -525,7 +538,7 @@
 					<input type="hidden" name="_template" value="table">
 					<input type="hidden" name="_subject" value="Nuevo mensaje desde luispuchades.studio">
 
-					<!-- Honeypot anti-spam: campo oculto que solo rellenan los bots -->
+					<!-- Honeypot anti-spam -->
 					<input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off">
 
 					<div class="form-row">
@@ -557,19 +570,39 @@
 
 	</div>
 
+	<!-- CALENDARIO DE RESERVAS -->
+	<section id="booking">
+		<h2>Book a call</h2>
+		<p class="booking-intro">Pick a time that suits you and we'll talk about your project.</p>
+		<!--
+			Sustituye SCHEDULE_ID por el ID de tu agenda de citas de Google Calendar
+			(el que aparece en el enlace de reserva que compartes).
+		-->
+		<iframe
+			class="booking-frame"
+			src="https://calendar.google.com/calendar/appointments/schedules/SCHEDULE_ID?gv=true"
+			title="Reserva una llamada con Luis Puchades"
+			loading="lazy"></iframe>
+	</section>
+
 	<footer id="footer">
 		<div class="footer-row">
 			<div class="footer-left">
 				<p><a href="mailto:puchadesluis@gmail.com">puchadesluis@gmail.com</a></p>
 			</div>
 			<div class="footer-right">
-						<div class="contra-embed-wrap">
-						<div class="contra-hire-me-button" data-analyticsUserId="b9a682ad-0371-4776-b1c2-3c5a151c9375" data-theme="light" data-username="luis_puchades_bmv7gvit"></div>
-					</div>
+				<div class="contra-embed-wrap">
+					<div class="contra-hire-me-button" data-analyticsUserId="b9a682ad-0371-4776-b1c2-3c5a151c9375" data-theme="dark" data-username="luis_puchades_bmv7gvit"></div>
+				</div>
 				<ul class="icons alt">
 					<li>
 						<a href="https://www.linkedin.com/in/luis-puchades-sanchez/" target="_blank" rel="noopener" class="icon brands alt fa-linkedin" aria-label="LinkedIn">
 							<svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+						</a>
+					</li>
+					<li>
+						<a href="https://www.instagram.com/" target="_blank" rel="noopener" class="icon brands alt fa-instagram" aria-label="Instagram">
+							<svg viewBox="0 0 24 24"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></svg>
 						</a>
 					</li>
 					<li>

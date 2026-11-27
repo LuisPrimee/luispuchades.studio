@@ -319,6 +319,27 @@
 			.hero-logo { width: 2.4rem; height: 2.4rem; }
 		}
 
+		body .filter-tab,
+	body .filter-tab:focus {
+		background: transparent !important;
+		box-shadow: none !important;
+		color: #ffffff !important;
+		border-bottom-color: transparent !important;
+	}
+
+	body .filter-tab.active {
+		background: transparent !important;
+		box-shadow: none !important;
+		color: #ffffff !important;
+		border-bottom-color: #ffffff !important;
+	}
+
+	body .filter-tab:hover {
+		background: transparent !important;
+		box-shadow: none !important;
+		color: var(--purple) !important;
+	}
+
 	</style>
 </head>
 
@@ -470,6 +491,8 @@
 			});
 		})();
 	</script>
+
+	<script async src="https://contra.com/static/embed/sdk.js" charset="utf-8"></script>
 
 </body>
 </html>

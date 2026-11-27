@@ -140,3 +140,12 @@ select:focus {
 #intro h1 {
 	font-family: var(--font-sans) !important;
 }
+
+/* ── Hover en morado para enlaces de navegación e iconos ── */
+#top-nav a:hover,
+#footer a:hover,
+.icon:hover,
+.footer-right ul.icons.alt li a:hover {
+	color: var(--purple) !important;
+	border-bottom-color: var(--purple) !important;
+}

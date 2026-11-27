@@ -9,7 +9,7 @@
 
 	<link rel="stylesheet" href="assets/css/main.css" />
 	<link rel="stylesheet" href="assets/css/theme.css" />
-	<link rel="icon" type="image/x-icon" href="favicon.jpg" />
+	<link rel="icon" type="image/x-icon" href="favicon-32x32.png" />
 	<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
 
 	<!-- Google tag (gtag.js) -->
@@ -438,6 +438,13 @@
 			.footer-right ul.icons.alt { flex-shrink: 0; gap: 1.1rem; }
 			.footer-right ul.icons.alt li a { width: 2.4rem; height: 2.4rem; }
 		}
+		/* ── AJUSTES SOLO ESCRITORIO (móvil sin cambios) ── */
+		@media screen and (min-width: 737px) {
+			.hero-center .hero-name { font-size: clamp(1.6rem, 4.5vw, 4.5rem); }
+			.hero-center .hero-role { display: none; }
+			.hero-topleft:hover .hero-logo { color: var(--purple); }
+		}
+
 	</style>
 </head>
 

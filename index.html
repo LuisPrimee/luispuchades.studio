@@ -71,26 +71,20 @@
 			#top-nav a { font-size: 0.6rem; letter-spacing: 0.12em; }
 		}
 
-		/* ── HERO — texto arriba a la izquierda, sin título grande ── */
-		#intro {
-			position: relative;
-		}
-
+		/* ── HERO — logo "LP." arriba a la izquierda + nombre centrado ── */
 		.hero-topleft {
 			position: fixed;
 			top: 1.75rem;
 			left: 2.5rem;
 			z-index: 10000;
-			display: flex;
-			align-items: baseline;
-			gap: 0.9rem;
 			line-height: 1;
 			isolation: isolate;
 			mix-blend-mode: difference;
+			text-decoration: none;
+			border-bottom: none;
 		}
 
-		/* Nombre: Cormorant Garamond (única excepción tipográfica) */
-		.hero-topleft .hero-name {
+		.hero-logo {
 			font-family: var(--font-display);
 			font-weight: 400;
 			font-size: 1.4rem;
@@ -99,21 +93,45 @@
 			color: #ffffff;
 		}
 
-		/* Rol: DM Sans */
-		.hero-topleft .hero-role {
-			font-family: var(--font-sans);
-			font-style: normal;
+		.hero-center {
+			position: fixed;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			z-index: 10000;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			gap: 1.1rem;
+			text-align: center;
+			line-height: 1;
+			white-space: nowrap;
+			isolation: isolate;
+			mix-blend-mode: difference;
+			pointer-events: none;
+		}
+
+		.hero-center .hero-name {
+			font-family: var(--font-display);
 			font-weight: 400;
-			font-size: 0.85rem;
+			font-size: clamp(2.2rem, 7vw, 6rem);
+			letter-spacing: 0.02em;
+			text-transform: uppercase;
+			color: #ffffff;
+		}
+
+		.hero-center .hero-role {
+			font-family: var(--font-sans);
+			font-weight: 400;
+			font-size: clamp(0.8rem, 1.4vw, 1.1rem);
 			letter-spacing: 0.08em;
 			text-transform: uppercase;
 			color: #ffffff;
 		}
 
 		@media screen and (max-width: 736px) {
-			.hero-topleft { top: 1.25rem; left: 1.25rem; gap: 0.6rem; }
-			.hero-topleft .hero-name { font-size: 1.05rem; }
-			.hero-topleft .hero-role { font-size: 0.65rem; }
+			.hero-topleft { top: 1.25rem; left: 1.25rem; }
+			.hero-logo { font-size: 1.05rem; }
 		}
 
 		/* Flecha minimalista, centrada en la parte baja del hero */
@@ -121,7 +139,7 @@
 			position: absolute !important;
 			left: 0;
 			right: 0;
-			bottom: 2.88rem;
+			bottom: 3.456rem;
 			width: 100%;
 			margin: 0 !important;
 			padding: 0 !important;
@@ -413,7 +431,7 @@
 	
 		/* ── AJUSTES MÓVIL: footer e iconos visibles, flecha del hero ── */
 		@media screen and (max-width: 736px) {
-			#intro .actions { bottom: 3.6rem; }
+			#intro .actions { bottom: 4.32rem; }
 			.footer-row { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
 			.footer-right { width: 100%; flex-direction: column; align-items: flex-start; gap: 1rem; }
 			.contra-embed-wrap { transform: none; zoom: 0.62; }
@@ -427,7 +445,9 @@
 	<div id="wrapper" class="fade-in">
 
 		<!-- Texto arriba a la izquierda: nombre + rol -->
-		<div class="hero-topleft">
+		<a href="index.html" class="hero-topleft"><span class="hero-logo">LP.</span></a>
+
+		<div class="hero-center">
 			<span class="hero-name">Luis Puchades</span>
 			<span class="hero-role">Colorist</span>
 		</div>
@@ -454,9 +474,9 @@
 		     NAV — arriba a la derecha
 		════════════════════════════════════════════════════════ -->
 		<nav id="top-nav" aria-label="Menú principal">
-			<a href="work.html"><svg class="glyph" viewBox="0 0 10 10"><path d="M5 1v8M1 5h8"/></svg>Work</a>
-			<a href="bio.html"><svg class="glyph" viewBox="0 0 10 10"><path d="M5 1v8M1 5h8"/></svg>Bio</a>
-			<a href="contact.html"><svg class="glyph" viewBox="0 0 10 10"><path d="M5 1v8M1 5h8"/></svg>Contact</a>
+			<a href="work.html">Work</a>
+			<a href="bio.html">Bio</a>
+			<a href="contact.html">Contact</a>
 		</nav>
 
 		<!-- ══════════════════════════════════════════════════════
@@ -580,6 +600,8 @@
 
 	<script async src="https://contra.com/static/embed/sdk.js" charset="utf-8"></script>
 
+</body>
+</html>
 </body>
 </html>
 </html>

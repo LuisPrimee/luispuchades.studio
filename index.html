@@ -94,7 +94,7 @@
 		}
 
 		.hero-center {
-			position: fixed;
+			position: absolute;
 			top: 50%;
 			left: 50%;
 			transform: translate(-50%, -50%);
@@ -139,7 +139,7 @@
 			position: absolute !important;
 			left: 0;
 			right: 0;
-			bottom: 3.456rem;
+			bottom: 4.49rem;
 			width: 100%;
 			margin: 0 !important;
 			padding: 0 !important;
@@ -431,7 +431,7 @@
 	
 		/* ── AJUSTES MÓVIL: footer e iconos visibles, flecha del hero ── */
 		@media screen and (max-width: 736px) {
-			#intro .actions { bottom: 4.32rem; }
+			#intro .actions { bottom: 5.62rem; }
 			.footer-row { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
 			.footer-right { width: 100%; flex-direction: column; align-items: flex-start; gap: 1rem; }
 			.contra-embed-wrap { transform: none; zoom: 0.62; }
@@ -447,10 +447,6 @@
 		<!-- Texto arriba a la izquierda: nombre + rol -->
 		<a href="index.html" class="hero-topleft"><span class="hero-logo">LP.</span></a>
 
-		<div class="hero-center">
-			<span class="hero-name">Luis Puchades</span>
-			<span class="hero-role">Colorist</span>
-		</div>
 
 		<!-- ══════════════════════════════════════════════════════
 		     HERO — vídeo, overlay y flecha; sin título grande ni frase
@@ -460,6 +456,12 @@
 				<source src="videos/heroweb2_1920compressed.mp4" type="video/mp4">
 			</video>
 			<div class="intro-overlay"></div>
+
+			<div class="hero-center">
+			<span class="hero-name">Luis Puchades</span>
+			<span class="hero-role">Colorist</span>
+		</div>
+
 
 			<ul class="actions">
 				<li>
@@ -601,7 +603,4 @@
 	<script async src="https://contra.com/static/embed/sdk.js" charset="utf-8"></script>
 
 </body>
-</html>
-</body>
-</html>
 </html>

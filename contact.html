@@ -593,6 +593,12 @@
 			appearance: none;
 			outline: none;
 			-webkit-tap-highlight-color: transparent;
+			transition: color 0.2s ease-in-out;
+		}
+
+		/* Hover: solo las letras, en el azul de la paleta (solo donde existe hover real) */
+		@media (hover: hover) {
+			.email-copy:hover { color: var(--blue) !important; }
 		}
 
 		.email-hint {
@@ -603,7 +609,7 @@
 			font-size: 0.6rem;
 			letter-spacing: 0.2em;
 			text-transform: uppercase;
-			color: #ffffff;
+			color: var(--blue);
 			line-height: 1.6;
 			min-height: 1.6em;
 		}

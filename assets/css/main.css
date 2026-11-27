@@ -305,7 +305,7 @@ body:not(.is-preload) #nav {
 
 		a:hover {
 			border-bottom-color: transparent;
-			color: #bb8844 !important;
+			color: #5c3a57 !important;
 		}
 
 	strong, b {
@@ -2222,7 +2222,7 @@ body:not(.is-preload) #nav {
 		input[type="button"]:hover,
 		button:hover,
 		.button:hover {
-			box-shadow: inset 0 0 0 2px #bb8844;
+			box-shadow: inset 0 0 0 2px #5c3a57;
 			color: #bb8844 !important;
 		}
 
@@ -2905,7 +2905,7 @@ body:not(.is-preload) #nav {
 	}
 
 	ul.icons.alt li a.icon:hover:before {
-		box-shadow: inset 0 0 0 2px #bb8844;
+		box-shadow: inset 0 0 0 2px #5c3a57;
 	}
 
 /* Section/Article */
@@ -3820,7 +3820,7 @@ body #wrapper #footer a {
 }
 
 body #wrapper #footer a:hover {
-	color: #bb8844 !important;
+	color: #5c3a57 !important;
 }
 
 /* LIMPIEZA DE LA PLANTILLA (CLAVE) */
@@ -3877,7 +3877,7 @@ body #wrapper #footer * {
 }
 
 #footer a:hover {
-	color: #bb8844;
+	color: #5c3a57;
 }
 
 /* RESPONSIVE */

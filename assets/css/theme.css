@@ -132,7 +132,7 @@ select:focus {
 /* ── Footer ─────────────────────────────────────────────── */
 #footer {
 	background: var(--black-soft) !important;
-	border-top: solid 1px var(--purple);
+	border-top: none;
 }
 
 /* ── Hero: tipografía del nombre (Cormorant) y del resto (DM Sans) */
@@ -148,4 +148,51 @@ select:focus {
 .footer-right ul.icons.alt li a:hover {
 	color: var(--purple) !important;
 	border-bottom-color: var(--purple) !important;
+}
+
+/* ── Refuerzo de hover morado: pisa las reglas naranjas de main.css ── */
+body #wrapper #footer a:hover,
+#footer a:hover,
+body #top-nav a:hover,
+#top-nav a:hover,
+#intro a.hero-scroll-arrow:hover {
+	color: var(--purple) !important;
+	border-bottom-color: var(--purple) !important;
+}
+
+/* ── Hover morado: anula los restos naranjas de main.css ── */
+body input[type="submit"]:hover,
+body input[type="button"]:hover,
+body input[type="reset"]:hover,
+body button:hover,
+body .button:hover {
+	color: var(--text) !important;
+	background-color: var(--purple) !important;
+	box-shadow: inset 0 0 0 2px var(--purple) !important;
+}
+
+body .button.primary:hover,
+body button.primary:hover,
+body input[type="submit"].primary:hover {
+	background-color: var(--purple) !important;
+}
+
+body .pagination a:hover {
+	color: var(--purple) !important;
+	border-color: var(--purple) !important;
+}
+
+body .pagination a:hover + a,
+body .pagination a:hover + span {
+	border-left-color: var(--purple) !important;
+}
+
+body ul.icons li a.icon:hover:before,
+body ul.icons.alt li a.icon:hover:before {
+	color: var(--purple) !important;
+	box-shadow: inset 0 0 0 2px var(--purple) !important;
+}
+
+body .hero-separator {
+	color: var(--blue) !important;
 }

@@ -9,7 +9,7 @@
 
 	<link rel="stylesheet" href="assets/css/main.css" />
 	<link rel="stylesheet" href="assets/css/theme.css" />
-	<link rel="icon" type="image/x-icon" href="favicon-32x32.png" />
+	<link rel="icon" type="image/jpeg" href="favicon.jpg" />
 	<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
 
 	<style>
@@ -75,7 +75,7 @@
 		}
 
 		@media screen and (min-width: 737px) {
-			.hero-topleft:hover .hero-logo { color: var(--purple); }
+			.hero-topleft:hover .hero-logo { box-shadow: 0 0 0 1px rgba(92,58,87,0.9), 0 0 14px 4px rgba(92,58,87,0.45); }
 		}
 
 		/* ── NAV — texto directo arriba a la derecha ──────────────── */
@@ -266,6 +266,22 @@
 			.contra-embed-wrap { transform: none; zoom: 0.62; }
 			.footer-right ul.icons.alt { flex-shrink: 0; gap: 1.1rem; }
 			.footer-right ul.icons.alt li a { width: 2.4rem; height: 2.4rem; }
+		}
+
+	
+		/* ── LP. en círculo: el hover solo añade halo morado, las letras no cambian ── */
+		.hero-logo {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 2.8rem;
+			height: 2.8rem;
+			border-radius: 50%;
+			transition: box-shadow 0.3s ease-in-out;
+		}
+
+		@media screen and (max-width: 736px) {
+			.hero-logo { width: 2.4rem; height: 2.4rem; }
 		}
 
 	</style>

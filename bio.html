@@ -55,8 +55,8 @@
 		/* ── LP. arriba a la izquierda, vuelve al inicio ──────────── */
 		.hero-topleft {
 			position: fixed;
-			top: 1.75rem;
-			left: 2.5rem;
+			top: 28px;   /* = 1.75rem de work.html */
+			left: 40px;  /* = 2.5rem de work.html */
 			z-index: 10000;
 			line-height: 1;
 			isolation: isolate;
@@ -68,7 +68,7 @@
 		.hero-logo {
 			font-family: var(--font-display);
 			font-weight: 400;
-			font-size: 1.4rem;
+			font-size: 22.4px;   /* = 1.4rem de work.html */
 			letter-spacing: 0.02em;
 			text-transform: uppercase;
 			color: #ffffff;
@@ -105,8 +105,8 @@
 		#top-nav a:hover { color: var(--purple); }
 
 		@media screen and (max-width: 736px) {
-			.hero-topleft { top: 1.25rem; left: 1.25rem; }
-			.hero-logo { font-size: 1.05rem; }
+			.hero-topleft { top: 20px; left: 20px; }   /* = 1.25rem de work.html */
+			.hero-logo { font-size: 16.8px; }   /* = 1.05rem de work.html */
 			#top-nav { padding: 1.25rem 1.25rem; gap: 1.1rem; }
 			#top-nav a { font-size: 0.6rem; letter-spacing: 0.12em; }
 		}
@@ -122,7 +122,7 @@
 			background: var(--black-soft);
 			display: flex;
 			align-items: center;
-			padding: 4rem;
+			padding: 8rem 4rem 4rem;   /* antes: 4rem. Más padding arriba = el texto baja */
 		}
 
 		#bio-text-inner { max-width: 480px; margin: 0 auto; }
@@ -260,7 +260,7 @@
 		@media screen and (max-width: 900px) {
 			#bio-split { grid-template-columns: 1fr; }
 			#bio-image { order: -1; min-height: 320px; }
-			#bio-text { padding: 3rem 1.75rem; }
+			#bio-text { padding: 4.5rem 1.75rem 3rem; }   /* antes: 3rem 1.75rem */
 			#bio-text h1 { font-size: 2rem; }
 		}
 
@@ -340,14 +340,14 @@
 			display: inline-flex;
 			align-items: center;
 			justify-content: center;
-			width: 2.8rem;
-			height: 2.8rem;
+			width: 44.8px;    /* = 2.8rem de work.html */
+			height: 44.8px;
 			border-radius: 50%;
 			transition: box-shadow 0.3s ease-in-out;
 		}
 
 		@media screen and (max-width: 736px) {
-			.hero-logo { width: 2.4rem; height: 2.4rem; }
+			.hero-logo { width: 38.4px; height: 38.4px; }   /* = 2.4rem de work.html */
 		}
 
 	</style>
@@ -373,7 +373,7 @@
 			<div id="bio-text-inner">
 				<span class="bio-eyebrow">Bio</span>
 				<p>I firmly believe that color is an essential element in shaping perception, conveying value, and strengthening brand identity.</p>
-				<p>I specialise in commercial color grading, using color to enhance the creative vision and bring greater intention, consistency, and impact to every image.</p>
+				<p>I specialize in commercial color grading, using color to enhance the creative vision and bring greater intention, consistency, and impact to every image.</p>
 
 				<!-- SERVICIOS -->
 				<div class="bio-services">
@@ -417,7 +417,7 @@
 					</div>
 					<div>
 						<span>Specialization</span>
-						<p>Advertising Color Grading</p>
+						<p>Commercial Color Grading</p>
 					</div>
 				</div>
 			</div>

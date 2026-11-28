@@ -14,6 +14,19 @@
 
 	<style>
 
+		/*
+			── TAMAÑO DEL LOGO LP. Y DEL MENÚ ──
+			main.css (el de work.html e index.html) fija el tamaño base en
+			16pt / 12pt / 11pt / 10pt según el ancho de pantalla. Esta página
+			cambia el tamaño base de html, así que el logo y el menú usan
+			esta variable (--ui) con los MISMOS valores que main.css para
+			quedar idénticos a work.html e index.html.
+		*/
+		:root { --ui: 16pt; }
+		@media screen and (max-width: 1680px) { :root { --ui: 12pt; } }
+		@media screen and (max-width: 1280px) { :root { --ui: 11pt; } }
+		@media screen and (max-width:  360px) { :root { --ui: 10pt; } }
+
 		:root {
 			--bio-image: url("images/foto-biosincolor.png");
 		}
@@ -55,8 +68,8 @@
 		/* ── LP. arriba a la izquierda, vuelve al inicio ──────────── */
 		.hero-topleft {
 			position: fixed;
-			top: 28px;   /* = 1.75rem de work.html */
-			left: 40px;  /* = 2.5rem de work.html */
+			top: calc(var(--ui) * 1.75);
+			left: calc(var(--ui) * 2.5);
 			z-index: 10000;
 			line-height: 1;
 			isolation: isolate;
@@ -68,7 +81,7 @@
 		.hero-logo {
 			font-family: var(--font-display);
 			font-weight: 400;
-			font-size: 22.4px;   /* = 1.4rem de work.html */
+			font-size: calc(var(--ui) * 1.4);
 			letter-spacing: 0.02em;
 			text-transform: uppercase;
 			color: #ffffff;
@@ -86,14 +99,14 @@
 			z-index: 10000;
 			display: flex;
 			align-items: center;
-			gap: 1.75rem;
-			padding: 1.75rem 2.5rem;
+			gap: calc(var(--ui) * 1.75);
+			padding: calc(var(--ui) * 1.75) calc(var(--ui) * 2.5);
 		}
 
 		#top-nav a {
 			font-family: var(--font-sans);
 			font-weight: 700;
-			font-size: 0.7rem;
+			font-size: calc(var(--ui) * 0.7);
 			letter-spacing: 0.2em;
 			text-transform: uppercase;
 			color: #ffffff;
@@ -105,10 +118,10 @@
 		#top-nav a:hover { color: var(--purple); }
 
 		@media screen and (max-width: 736px) {
-			.hero-topleft { top: 20px; left: 20px; }   /* = 1.25rem de work.html */
-			.hero-logo { font-size: 16.8px; }   /* = 1.05rem de work.html */
-			#top-nav { padding: 1.25rem 1.25rem; gap: 1.1rem; }
-			#top-nav a { font-size: 0.6rem; letter-spacing: 0.12em; }
+			.hero-topleft { top: calc(var(--ui) * 1.25); left: calc(var(--ui) * 1.25); }
+			.hero-logo { font-size: calc(var(--ui) * 1.05); }
+			#top-nav { padding: calc(var(--ui) * 1.25); gap: calc(var(--ui) * 1.1); }
+			#top-nav a { font-size: calc(var(--ui) * 0.6); letter-spacing: 0.12em; }
 		}
 
 		/* ── LAYOUT: texto izquierda / imagen derecha ──────────────── */
@@ -340,14 +353,14 @@
 			display: inline-flex;
 			align-items: center;
 			justify-content: center;
-			width: 44.8px;    /* = 2.8rem de work.html */
-			height: 44.8px;
+			width: calc(var(--ui) * 2.8);
+			height: calc(var(--ui) * 2.8);
 			border-radius: 50%;
 			transition: box-shadow 0.3s ease-in-out;
 		}
 
 		@media screen and (max-width: 736px) {
-			.hero-logo { width: 38.4px; height: 38.4px; }   /* = 2.4rem de work.html */
+			.hero-logo { width: calc(var(--ui) * 2.4); height: calc(var(--ui) * 2.4); }
 		}
 
 	</style>

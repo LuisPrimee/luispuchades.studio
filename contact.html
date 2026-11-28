@@ -1,7 +1,7 @@
 <!DOCTYPE HTML>
 <html>
 <head>
-	<title>Contact | Luis Puchades</title>
+	<title>Bio | Luis Puchades</title>
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
 
@@ -14,12 +14,21 @@
 
 	<style>
 
+		/*
+			── TAMAÑO DEL LOGO LP. Y DEL MENÚ ──
+			main.css (el de work.html e index.html) fija el tamaño base en
+			16pt / 12pt / 11pt / 10pt según el ancho de pantalla. Esta página
+			cambia el tamaño base de html, así que el logo y el menú usan
+			esta variable (--ui) con los MISMOS valores que main.css para
+			quedar idénticos a work.html e index.html.
+		*/
+		:root { --ui: 16pt; }
+		@media screen and (max-width: 1680px) { :root { --ui: 12pt; } }
+		@media screen and (max-width: 1280px) { :root { --ui: 11pt; } }
+		@media screen and (max-width:  360px) { :root { --ui: 10pt; } }
+
 		:root {
-			/*
-				── IMAGEN DEL PANEL IZQUIERDO ──
-				Cambia la ruta si la foto está en otro sitio.
-			*/
-			--hero-image: url("images/pizarra.jpg");
+			--bio-image: url("images/foto-biosincolor.png");
 		}
 
 		*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -40,10 +49,10 @@
 		@media screen and (max-width: 1280px) { html { font-size: 12pt; } }
 		@media screen and (max-width:  360px) { html { font-size: 11pt; } }
 
-		h1, h2, h3 {
+		h1, h2 {
 			font-family: var(--font-sans);
 			font-weight: 700;
-			letter-spacing: 0.04em;
+			letter-spacing: 0.075em;
 			text-transform: uppercase;
 			color: #ffffff;
 		}
@@ -59,8 +68,8 @@
 		/* ── LP. arriba a la izquierda, vuelve al inicio ──────────── */
 		.hero-topleft {
 			position: fixed;
-			top: 28px;   /* = 1.75rem de work.html */
-			left: 40px;  /* = 2.5rem de work.html */
+			top: calc(var(--ui) * 1.75);
+			left: calc(var(--ui) * 2.5);
 			z-index: 10000;
 			line-height: 1;
 			isolation: isolate;
@@ -72,7 +81,7 @@
 		.hero-logo {
 			font-family: var(--font-display);
 			font-weight: 400;
-			font-size: 22.4px;   /* = 1.4rem de work.html */
+			font-size: calc(var(--ui) * 1.4);
 			letter-spacing: 0.02em;
 			text-transform: uppercase;
 			color: #ffffff;
@@ -90,14 +99,14 @@
 			z-index: 10000;
 			display: flex;
 			align-items: center;
-			gap: 28px;   /* = 1.75rem de work.html */
-			padding: 28px 40px;   /* = 1.75rem 2.5rem de work.html */
+			gap: calc(var(--ui) * 1.75);
+			padding: calc(var(--ui) * 1.75) calc(var(--ui) * 2.5);
 		}
 
 		#top-nav a {
 			font-family: var(--font-sans);
 			font-weight: 700;
-			font-size: 11.2px;   /* = 0.7rem de work.html */
+			font-size: calc(var(--ui) * 0.7);
 			letter-spacing: 0.2em;
 			text-transform: uppercase;
 			color: #ffffff;
@@ -109,264 +118,166 @@
 		#top-nav a:hover { color: var(--purple); }
 
 		@media screen and (max-width: 736px) {
-			.hero-topleft { top: 20px; left: 20px; }   /* = 1.25rem de work.html */
-			.hero-logo { font-size: 16.8px; }   /* = 1.05rem de work.html */
-			#top-nav { padding: 20px 20px; gap: 17.6px; }   /* = 1.25rem / 1.1rem de work.html */
-			#top-nav a { font-size: 9.6px; letter-spacing: 0.12em; }   /* = 0.6rem de work.html */
+			.hero-topleft { top: calc(var(--ui) * 1.25); left: calc(var(--ui) * 1.25); }
+			.hero-logo { font-size: calc(var(--ui) * 1.05); }
+			#top-nav { padding: calc(var(--ui) * 1.25); gap: calc(var(--ui) * 1.1); }
+			#top-nav a { font-size: calc(var(--ui) * 0.6); letter-spacing: 0.12em; }
 		}
 
-		/* ── LAYOUT SPLIT ───────────────────────────────────────────── */
-		#split {
+		/* ── LAYOUT: texto izquierda / imagen derecha ──────────────── */
+		#bio-split {
 			display: grid;
-			grid-template-columns: 1.1fr 1fr;
+			grid-template-columns: 1fr 1fr;
 			min-height: 100vh;
 		}
 
-		/* Panel imagen + vectorscopio */
-		#visual-panel {
-			position: relative;
-			background-image:
-				linear-gradient(180deg, rgba(27,27,27,0.2) 0%, rgba(27,27,27,0.9) 100%),
-				var(--hero-image);
-			background-size: cover;
-			background-position: center;
-			display: flex;
-			flex-direction: column;
-			justify-content: flex-end;
-			padding: 3.5rem;
-			min-height: 480px;
-			overflow: hidden;
-		}
-
-		#visual-panel::before {
-			content: "";
-			position: absolute;
-			inset: 0;
-			background: repeating-linear-gradient(
-				0deg,
-				rgba(255,255,255,0.015) 0px,
-				rgba(255,255,255,0.015) 1px,
-				transparent 1px,
-				transparent 3px
-			);
-			pointer-events: none;
-		}
-
-		/* Vectorscopio: esquina superior derecha */
-		.vectorscope {
-			position: absolute;
-			top: 2.5rem;
-			right: 2.5rem;
-			width: 220px;
-			height: 220px;
-			opacity: 0.9;
-		}
-
-		.vectorscope circle.ring {
-			fill: none;
-			stroke: rgba(255,255,255,0.12);
-			stroke-width: 1;
-		}
-
-		.vectorscope line.axis {
-			stroke: rgba(255,255,255,0.08);
-			stroke-width: 1;
-		}
-
-		.vectorscope .target {
-			fill-opacity: 0.85;
-		}
-
-		.vectorscope .target-label {
-			font-family: var(--font-sans);
-			font-size: 8px;
-			font-weight: 700;
-			letter-spacing: 0.05em;
-			fill: rgba(255,255,255,0.55);
-		}
-
-		.visual-eyebrow {
-			font-family: var(--font-sans);
-			font-weight: 700;
-			font-size: 0.65rem;
-			letter-spacing: 0.15em;
-			text-transform: uppercase;
-			color: var(--blue);
-			margin-bottom: 1rem;
-			position: relative;
-			z-index: 1;
-			opacity: 0;
-			animation: fadeUp 0.6s ease 0.1s forwards;
-		}
-
-		#visual-panel h1 {
-			font-size: 3.2rem;
-			line-height: 1.05;
-			margin-bottom: 1rem;
-			position: relative;
-			z-index: 1;
-			opacity: 0;
-			animation: fadeUp 0.6s ease 0.25s forwards;
-		}
-
-		#visual-panel .subtitle {
-			max-width: 400px;
-			font-size: 1rem;
-			line-height: 1.9;
-			color: rgba(255,255,255,0.65);
-			position: relative;
-			z-index: 1;
-			opacity: 0;
-			animation: fadeUp 0.6s ease 0.4s forwards;
-		}
-
-		/* Panel formulario */
-		#form-panel {
+		#bio-text {
 			background: var(--black-soft);
 			display: flex;
 			align-items: center;
-			padding: 4rem 3.5rem;
+			padding: 8rem 4rem 4rem;   /* antes: 4rem. Más padding arriba = el texto baja */
 		}
 
-		#contact-section {
-			width: 100%;
-			max-width: 480px;
-			margin: 0 auto;
-			opacity: 0;
-			animation: fadeUp 0.7s ease 0.55s forwards;
-		}
+		#bio-text-inner { max-width: 480px; margin: 0 auto; }
 
-		.form-row {
-			display: grid;
-			grid-template-columns: 1fr 1fr;
-			gap: 1rem;
-			margin-bottom: 1rem;
-		}
-
-		.form-group {
-			display: flex;
-			flex-direction: column;
-			margin-bottom: 1.1rem;
-		}
-
-		.form-group label {
+		.bio-eyebrow {
+			display: block;
 			font-family: var(--font-sans);
 			font-weight: 700;
 			font-size: 0.65rem;
-			letter-spacing: 0.075em;
+			letter-spacing: 0.2em;
 			text-transform: uppercase;
-			color: var(--text-soft);
-			margin-bottom: 0.5rem;
-			transition: color 0.2s ease-in-out;
+			color: var(--blue);
+			margin-bottom: 1rem;
 		}
 
-		.form-group:focus-within label { color: var(--blue); }
+		#bio-text h1 {
+			font-size: 2.4rem;
+			line-height: 1.1;
+			margin-bottom: 1.5rem;
+		}
 
-		.form-group input,
-		.form-group textarea {
-			background: transparent;
-			border: none;
-			border-bottom: solid 1px rgba(255,255,255,0.28);
-			color: #ffffff;
+		#bio-text p {
 			font-family: var(--font-sans);
 			font-size: 0.95rem;
-			font-weight: 400;
-			padding: 0.65rem 0.1rem;
-			outline: none;
-			transition: border-color 0.2s ease-in-out;
-			-webkit-appearance: none;
-			appearance: none;
+			line-height: 1.9;
+			color: var(--text-soft);
+			text-align: left;
+			margin-bottom: 1.3rem;
 		}
 
-		.form-group input::placeholder,
-		.form-group textarea::placeholder {
-			color: rgba(255,255,255,0.4);
+		#bio-text p:last-of-type { margin-bottom: 0; }
+
+		/* ── SERVICIOS (iconos, mismo estilo que las redes) ─────────── */
+		.bio-services {
+			margin: 2.2rem 0 2.2rem;
 		}
 
-		.form-group input:focus,
-		.form-group textarea:focus {
-			border-color: var(--blue);
+		.bio-services .bio-eyebrow {
+			margin-bottom: 1.4rem;
 		}
 
-		.form-group textarea {
-			resize: vertical;
-			min-height: 130px;
-			line-height: 1.7;
+		.service-list {
+			list-style: none;
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 1.25rem;
 		}
 
-		/* Honeypot: oculto para humanos, los bots lo rellenan */
-		.form-honey {
-			position: absolute !important;
-			left: -9999px !important;
-			width: 1px;
-			height: 1px;
-			overflow: hidden;
-		}
-
-		.btn-submit {
-			display: inline-flex;
+		.service-item {
+			display: flex;
+			flex-direction: column;
 			align-items: center;
-			gap: 0.6rem;
+			text-align: center;
+			gap: 0.9rem;
+		}
+
+		.service-item .circle {
+			width: 3.8rem;
+			height: 3.8rem;
+			border-radius: 50%;
+			border: solid 2px rgba(255,255,255,0.7);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: #ffffff;
+		}
+
+		.service-item .circle svg {
+			width: 1.7rem;
+			height: 1.7rem;
+			fill: none;
+			stroke: currentColor;
+			stroke-width: 1.5;
+			stroke-linecap: round;
+			stroke-linejoin: round;
+		}
+
+		.service-item .circle svg .knob { fill: var(--black-soft); }
+
+		.service-item .name {
 			font-family: var(--font-sans);
 			font-weight: 700;
-			font-size: 0.68rem;
-			letter-spacing: 0.075em;
+			font-size: 0.6rem;
+			line-height: 1.6;
+			letter-spacing: 0.12em;
 			text-transform: uppercase;
-			color: var(--black);
-			background: var(--blue);
-			border: solid 2px var(--blue);
-			padding: 0.8rem 2.1rem;
-			cursor: pointer;
-			transition: background-color 0.2s ease-in-out,
-			            border-color 0.2s ease-in-out,
-			            color 0.2s ease-in-out;
-			margin-top: 1.25rem;
-		}
-
-		.btn-submit:hover,
-		.btn-submit:focus-visible {
-			background: var(--purple);
-			border-color: var(--purple);
 			color: #ffffff;
-		}
-
-		.btn-submit:focus-visible {
-			outline: 2px solid #ffffff;
-			outline-offset: 3px;
-		}
-
-		/* ── CALENDARIO DE RESERVAS (Google Calendar) ─────────────── */
-		#booking {
-			max-width: 72rem;
-			margin: 0 auto;
-			padding: 5rem 3rem 4rem;
-		}
-
-		#booking h2 {
-			font-size: 1.6rem;
-			margin-bottom: 0.5rem;
-		}
-
-		#booking .booking-intro {
-			font-size: 0.95rem;
-			color: var(--text-soft);
-			margin-bottom: 2rem;
-		}
-
-		.booking-frame {
-			display: block;
-			width: 100%;
-			height: 720px;
-			border: none;
-			background: #ffffff;
 		}
 
 		@media screen and (max-width: 736px) {
-			#booking { padding: 3.5rem 1.5rem 3rem; }
-			.booking-frame { height: 640px; }
+			.bio-services { margin: 1.8rem 0 1.8rem; }
+			.service-list { gap: 0.75rem; }
+			.service-item { gap: 0.6rem; }
+			.service-item .circle { width: 3.2rem; height: 3.2rem; }
+			.service-item .circle svg { width: 1.4rem; height: 1.4rem; }
+			.service-item .name { font-size: 0.52rem; letter-spacing: 0.08em; }
 		}
 
-		/* ── FOOTER ─────────────────────────────────────────────── */
+		.bio-meta {
+			margin-top: 2.5rem;
+			padding-top: 2rem;
+			border-top: solid 1px rgba(255,255,255,0.1);
+			display: flex;
+			gap: 2.5rem;
+		}
+
+		.bio-meta div span {
+			display: block;
+			font-family: var(--font-sans);
+			font-weight: 700;
+			font-size: 0.55rem;
+			letter-spacing: 0.2em;
+			text-transform: uppercase;
+			color: var(--blue);
+			margin-bottom: 0.4rem;
+		}
+
+		.bio-meta div p {
+			font-size: 0.8rem;
+			color: #ffffff;
+			margin: 0;
+		}
+
+		/* ── IMAGEN ─────────────────────────────────────────────────── */
+		#bio-image {
+			position: relative;
+			background-image:
+				linear-gradient(180deg, rgba(20,20,20,0.05) 0%, rgba(20,20,20,0.35) 100%),
+				var(--bio-image);
+			background-size: cover;
+			background-position: center;
+			min-height: 320px;
+		}
+
+		@media screen and (max-width: 900px) {
+			#bio-split { grid-template-columns: 1fr; }
+			#bio-image { order: -1; min-height: 320px; }
+			#bio-text { padding: 4.5rem 1.75rem 3rem; }   /* antes: 3rem 1.75rem */
+			#bio-text h1 { font-size: 2rem; }
+		}
+
+		/* ── FOOTER ─────────────────────────────────────────────────── */
 		#footer {
 			background: var(--black-soft) !important;
 			border-top: none;
@@ -428,36 +339,10 @@
 			line-height: 0;
 		}
 
-		/* ── ANIMACIONES ────────────────────────────────────────────── */
-		@keyframes fadeUp {
-			from { opacity: 0; transform: translateY(18px); }
-			to   { opacity: 1; transform: translateY(0); }
-		}
-
-		@media (prefers-reduced-motion: reduce) {
-			.visual-eyebrow, #visual-panel h1, #visual-panel .subtitle, #contact-section {
-				animation: none;
-				opacity: 1;
-			}
-		}
-
-		/* ── RESPONSIVE ─────────────────────────────────────────────── */
-		@media screen and (max-width: 900px) {
-			#split { grid-template-columns: 1fr; }
-			#visual-panel { min-height: 320px; padding: 2.25rem; }
-			#visual-panel h1 { font-size: 2.4rem; }
-			.vectorscope { width: 150px; height: 150px; top: 1.5rem; right: 1.5rem; }
-			#form-panel { padding: 3rem 1.75rem; }
-		}
-
-		@media screen and (max-width: 480px) {
-			.form-row { grid-template-columns: 1fr; }
-		}
-
 		@media screen and (max-width: 736px) {
-			.contra-embed-wrap { transform: none; zoom: 0.62; }
 			.footer-row { flex-direction: column; align-items: flex-start; gap: 1.25rem; padding: 1.25rem 1.5rem !important; }
 			.footer-right { width: 100%; flex-direction: column; align-items: flex-start; gap: 1rem; }
+			.contra-embed-wrap { transform: none; zoom: 0.62; }
 			.footer-right ul.icons.alt { flex-shrink: 0; gap: 1.1rem; }
 			.footer-right ul.icons.alt li a { width: 2.4rem; height: 2.4rem; }
 		}
@@ -468,160 +353,19 @@
 			display: inline-flex;
 			align-items: center;
 			justify-content: center;
-			width: 44.8px;    /* = 2.8rem de work.html */
-			height: 44.8px;
+			width: calc(var(--ui) * 2.8);
+			height: calc(var(--ui) * 2.8);
 			border-radius: 50%;
 			transition: box-shadow 0.3s ease-in-out;
 		}
 
 		@media screen and (max-width: 736px) {
-			.hero-logo { width: 38.4px; height: 38.4px; }   /* = 2.4rem de work.html */
-		}
-
-		/* Sin formulario: la imagen ocupa todo el ancho y el calendario va debajo */
-		#split { grid-template-columns: 1fr; }
-		#visual-panel { min-height: 45vh; }
-		/* ── REDES SOCIALES (encima del calendario) ───────────────── */
-		#social {
-			max-width: 72rem;
-			margin: 0 auto;
-			padding: 9rem 3rem 1rem;
-			text-align: center;
-		}
-
-		.social-label {
-			font-family: var(--font-sans);
-			font-weight: 700;
-			font-size: 0.65rem;
-			letter-spacing: 0.3em;
-			text-transform: uppercase;
-			color: var(--blue);
-			margin-bottom: 2.5rem;
-		}
-
-		.social-icons {
-			display: flex;
-			justify-content: center;
-			flex-wrap: wrap;
-			gap: 3rem;
-			list-style: none;
-		}
-
-		.social-link {
-			display: inline-flex;
-			flex-direction: column;
-			align-items: center;
-			gap: 0.9rem;
-			color: #ffffff;
-			border-bottom: none;
-		}
-
-		.social-link .circle {
-			width: 5rem;
-			height: 5rem;
-			border-radius: 50%;
-			border: solid 2px rgba(255,255,255,0.7);
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			color: #ffffff;
-			transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out, box-shadow 0.3s ease-in-out;
-		}
-
-		.social-link .circle svg { width: 2rem; height: 2rem; fill: currentColor; }
-
-		.social-link .name {
-			font-family: var(--font-sans);
-			font-weight: 700;
-			font-size: 0.65rem;
-			letter-spacing: 0.15em;
-			text-transform: uppercase;
-			color: var(--text-soft);
-			transition: color 0.2s ease-in-out;
-		}
-
-		.social-link:hover .circle {
-			background-color: var(--purple);
-			border-color: var(--purple);
-			box-shadow: 0 0 14px 4px rgba(92,58,87,0.45);
-		}
-
-		.social-link:hover .name { color: var(--purple); }
-
-		/* Redes en móvil: bastante más pequeñas */
-		@media screen and (max-width: 736px) {
-			#social { padding: 7rem 1.5rem 1rem; }
-			.social-label { font-size: 0.55rem; margin-bottom: 1.5rem; }
-			.social-icons { gap: 1.1rem; }
-			.social-link { gap: 0.5rem; }
-			.social-link .circle { width: 2.6rem; height: 2.6rem; border-width: 1.5px; }
-			.social-link .circle svg { width: 1.05rem; height: 1.05rem; }
-			.social-link .name { font-size: 0.5rem; letter-spacing: 0.1em; }
-		}
-
-		/* ── CORREO GRANDE (debajo de redes, encima del calendario) ── */
-		#email-block {
-			max-width: 72rem;
-			margin: 0 auto;
-			padding: 2.5rem 3rem 0;
-			text-align: center;
-		}
-
-		.email-copy,
-		.email-copy:hover,
-		.email-copy:focus,
-		.email-copy:active {
-			display: inline-block;
-			height: auto !important;
-			min-width: 0 !important;
-			background: none !important;
-			background-color: transparent !important;
-			border: none !important;
-			box-shadow: none !important;
-			border-radius: 0 !important;
-			padding: 0 !important;
-			cursor: pointer;
-			font-family: var(--font-sans);
-			font-weight: 400;
-			font-size: 2.6rem;
-			line-height: 1.3;
-			letter-spacing: 0 !important;
-			text-transform: none !important;
-			color: #ffffff !important;
-			overflow-wrap: anywhere;
-			-webkit-appearance: none;
-			appearance: none;
-			outline: none;
-			-webkit-tap-highlight-color: transparent;
-			transition: color 0.2s ease-in-out;
-		}
-
-		/* Hover: solo las letras, en el azul de la paleta (solo donde existe hover real) */
-		@media (hover: hover) {
-			.email-copy:hover { color: var(--blue) !important; }
-		}
-
-		.email-hint {
-			display: block;
-			margin-top: 0.6rem;
-			font-family: var(--font-sans);
-			font-weight: 700;
-			font-size: 0.6rem;
-			letter-spacing: 0.2em;
-			text-transform: uppercase;
-			color: var(--blue);
-			line-height: 1.6;
-			min-height: 1.6em;
-		}
-
-		@media screen and (max-width: 736px) {
-			#email-block { padding: 2rem 1.5rem 0; }
-			.email-copy, .email-copy:hover, .email-copy:focus, .email-copy:active { font-size: 1.35rem; }
-			.email-hint { font-size: 0.5rem; }
+			.hero-logo { width: calc(var(--ui) * 2.4); height: calc(var(--ui) * 2.4); }
 		}
 
 	</style>
 </head>
+
 <body>
 
 	<!-- LP. arriba a la izquierda, vuelve al inicio -->
@@ -636,33 +380,65 @@
 		<a href="contact.html">Contact</a>
 	</nav>
 
-	<!-- REDES -->
-	<section id="social">
-		<p class="social-label">Follow</p>
-		<ul class="social-icons">
-			<li><a href="https://www.linkedin.com/in/luis-puchades-sanchez/" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn"><span class="circle"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></span><span class="name">LinkedIn</span></a></li>
-			<li><a href="https://www.instagram.com/luispuchades.colorist/" target="_blank" rel="noopener" class="social-link" aria-label="Instagram"><span class="circle"><svg viewBox="0 0 24 24"><path d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></svg></span><span class="name">Instagram</span></a></li>
-			<li><a href="https://vimeo.com/user234213642" target="_blank" rel="noopener" class="social-link" aria-label="Vimeo"><span class="circle"><svg viewBox="0 0 24 24"><path d="M22 7.35c-.1 2.1-1.56 4.98-4.4 8.62C14.28 20.8 11.53 23 9.27 23c-1.4 0-2.58-1.3-3.55-3.9L4 12.4C3.3 9.8 2.55 8.5 1.75 8.5c-.17 0-.77.36-1.8 1.08L0 8.4c1.13-1 2.24-2 3.34-3C4.82 4.1 5.93 3.4 6.66 3.33c1.66-.16 2.68.98 3.06 3.4.4 2.62.68 4.25.85 4.87.47 2.14.99 3.2 1.56 3.2.44 0 1.11-.7 2-2.08.88-1.39 1.36-2.45 1.42-3.18.13-1.2-.34-1.8-1.42-1.8-.5 0-1.03.12-1.57.35C13.6 4.55 15.65 2.7 18.72 2.8c2.24.07 3.3 1.52 3.28 4.55z"/></svg></span><span class="name">Vimeo</span></a></li>
-			<li><a href="https://www.youtube.com/channel/UCR4lEZUgE2m-3378TOK-r_w" target="_blank" rel="noopener" class="social-link" aria-label="YouTube"><span class="circle"><svg viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.51 3.5 12 3.5 12 3.5s-7.51 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.87.55 9.38.55 9.38.55s7.51 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81zM9.6 15.6V8.4l6.27 3.6-6.27 3.6z"/></svg></span><span class="name">YouTube</span></a></li>
-		</ul>
-	</section>
+	<div id="bio-split">
 
-	<!-- CORREO GRANDE (pulsar para copiar) -->
-	<section id="email-block">
-		<button type="button" class="email-copy" id="email-copy" data-email="puchadesluis@gmail.com" aria-label="Copiar correo puchadesluis@gmail.com">puchadesluis@gmail.com</button>
-		<span class="email-hint" id="email-hint" role="status" aria-live="polite"></span>
-	</section>
+		<div id="bio-text">
+			<div id="bio-text-inner">
+				<span class="bio-eyebrow">Bio</span>
+				<p>I firmly believe that color is an essential element in shaping perception, conveying value, and strengthening brand identity.</p>
+				<p>I specialize in commercial color grading, using color to enhance the creative vision and bring greater intention, consistency, and impact to every image.</p>
 
-	<!-- CALENDARIO DE RESERVAS -->
-	<section id="booking">
-		<h2>Book a call</h2>
-		<p class="booking-intro">Pick a time that suits you and we'll talk about your project.</p>
-		<iframe
-			class="booking-frame"
-			src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3lu-H5dqusSByG27GHyqmP3FYJy3Y3vcX_SVksK0Rr_WZCVrzYFQvCpt5fo53ZUMvPRT-ci1Mj?gv=true"
-			title="Reserva una llamada con Luis Puchades"
-			loading="lazy"></iframe>
-	</section>
+				<!-- SERVICIOS -->
+				<div class="bio-services">
+					<span class="bio-eyebrow">Services</span>
+					<ul class="service-list">
+						<li class="service-item">
+							<span class="circle" aria-hidden="true">
+								<!-- Look Development: tres círculos que se mezclan -->
+								<svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg>
+							</span>
+							<span class="name">Look Development</span>
+						</li>
+						<li class="service-item">
+							<span class="circle" aria-hidden="true">
+								<!-- Shot Matching: dos planos que coinciden -->
+								<svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="8.5" height="12" rx="1"/><rect x="13" y="6" width="8.5" height="12" rx="1"/><path d="M2.5 15 L6 11 L9 14 L11 12.5"/><path d="M13 15 L16.5 11 L19.5 14 L21.5 12.5"/></svg>
+							</span>
+							<span class="name">Shot Matching</span>
+						</li>
+						<li class="service-item">
+							<span class="circle" aria-hidden="true">
+								<!-- Final Color Refinement: ajustes finos -->
+								<svg viewBox="0 0 24 24"><path d="M4 6 H20"/><path d="M4 12 H20"/><path d="M4 18 H20"/><circle class="knob" cx="9" cy="6" r="2.2"/><circle class="knob" cx="15" cy="12" r="2.2"/><circle class="knob" cx="8" cy="18" r="2.2"/></svg>
+							</span>
+							<span class="name">Final Color Refinement</span>
+						</li>
+					</ul>
+				</div>
+
+				<p>Available for freelance collaborations with brands, agencies, and creative teams.</p>
+				<p>I focus exclusively on color. If your project requires editing, VFX or sound, I'm happy to collaborate with your existing team.</p>
+
+				<div class="bio-meta">
+					<div>
+						<span>Based in</span>
+						<p>Spain</p>
+					</div>
+					<div>
+						<span>Software</span>
+						<p>DaVinci Resolve 20</p>
+					</div>
+					<div>
+						<span>Specialization</span>
+						<p>Commercial Color Grading</p>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div id="bio-image"></div>
+
+	</div>
 
 	<footer id="footer">
 		<div class="footer-row">
@@ -676,7 +452,7 @@
 				<ul class="icons alt">
 					<li>
 						<a href="https://www.linkedin.com/in/luis-puchades-sanchez/" target="_blank" rel="noopener" class="icon brands alt fa-linkedin" aria-label="LinkedIn">
-							<svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+							<svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.630-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
 						</a>
 					</li>
 					<li>
@@ -708,50 +484,6 @@
 	<script src="assets/js/main.js"></script>
 
 	<script async src="https://contra.com/static/embed/sdk.js" charset="utf-8"></script>
-
-	<!-- Copiar correo al pulsar -->
-	<script>
-		(function () {
-			var btn  = document.getElementById('email-copy');
-			var hint = document.getElementById('email-hint');
-			if (!btn || !hint) return;
-
-			var email = btn.getAttribute('data-email');
-			var timer;
-
-			function showCopied() {
-				hint.textContent = 'Copied!';
-				clearTimeout(timer);
-				timer = setTimeout(function () { hint.textContent = ''; }, 2000);
-			}
-
-			function fallbackCopy() {
-				var ta = document.createElement('textarea');
-				ta.value = email;
-				ta.setAttribute('readonly', '');
-				ta.style.position = 'fixed';
-				ta.style.top = '-1000px';
-				document.body.appendChild(ta);
-				ta.select();
-				ta.setSelectionRange(0, ta.value.length);
-				var ok = false;
-				try { ok = document.execCommand('copy'); } catch (e) {}
-				document.body.removeChild(ta);
-				if (ok) showCopied();
-			}
-
-			btn.addEventListener('click', function () {
-				if (navigator.clipboard && window.isSecureContext) {
-					navigator.clipboard.writeText(email).then(
-						showCopied,
-						fallbackCopy
-					);
-				} else {
-					fallbackCopy();
-				}
-			});
-		})();
-	</script>
 
 </body>
 </html>

@@ -289,7 +289,8 @@
 		/* ── IMAGEN ─────────────────────────────────────────────────── */
 		#bio-image {
 			position: relative;
-			aspect-ratio: 1 / 1;
+			height: 0;
+			padding-top: 100%;
 			align-self: start;
 			background-image:
 				linear-gradient(180deg, rgba(20,20,20,0.05) 0%, rgba(20,20,20,0.35) 100%),
@@ -395,7 +396,7 @@
 		/* ── SERVICIOS A ANCHO COMPLETO (debajo de la bio) ───────────── */
 		#bio-services-full {
 			background: var(--black-soft);
-			padding: 4rem 4rem 6rem;
+			padding: 4rem 4rem 1rem;
 		}
 
 		#bio-services-full .bio-services { margin: 0; }
@@ -409,7 +410,7 @@
 		/* ── BLOQUE FINAL (debajo de los servicios) ───────────────── */
 		#bio-rest {
 			background: var(--black-soft);
-			padding: 2rem 4rem 6rem;
+			padding: 0.5rem 4rem 6rem;
 		}
 
 		#bio-rest-inner { max-width: 480px; }
@@ -423,18 +424,18 @@
 			margin-bottom: 1.3rem;
 		}
 
-		#bio-rest .bio-meta { margin-top: 2.5rem; }
+		#bio-rest .bio-meta { margin-top: 2.5rem; justify-content: center; text-align: center; }
 
 		/* En escritorio, título de servicios y bloque final alineados con la columna de la bio */
 		@media screen and (min-width: 901px) {
 			#bio-services-full .bio-services > .bio-eyebrow { margin-left: calc(25vw - 240px - 4rem); }
-			#bio-rest-inner { margin-left: calc(25vw - 240px - 4rem); }
+			#bio-rest-inner { max-width: 100%; margin-left: 0; text-align: center; }
 		}
 
 		@media screen and (max-width: 900px) {
 			#bio-services-full { padding: 3rem 1.75rem 3rem; }
 			#bio-rest { padding: 0 1.75rem 3rem; }
-			#bio-rest-inner { max-width: none; margin-left: 0; }
+			#bio-rest-inner { max-width: none; margin-left: 0; text-align: center; }
 		}
 
 	</style>

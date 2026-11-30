@@ -359,6 +359,16 @@
 			.footer-right .contra-embed-wrap { zoom: 0.55; }
 		}
 
+	
+		/* ── FOOTER MÓVIL CENTRADO ── */
+		@media screen and (max-width: 736px) {
+			.footer-row { flex-direction: column; align-items: center; text-align: center; gap: 1.25rem; }
+			.footer-left { width: 100%; }
+			.footer-right { width: 100%; align-items: center; justify-content: center; }
+			.footer-right ul.icons.alt { justify-content: center; width: auto; }
+			.footer-right .contra-embed-wrap { margin: 0 auto; }
+		}
+
 	</style>
 </head>
 
@@ -445,7 +455,9 @@
 			</div>
 		</section>
 
-		<footer id="footer">
+	</div>
+
+	<footer id="footer">
 		<div class="footer-row">
 			<div class="footer-left">
 				<p><a href="mailto:puchadesluis@gmail.com">puchadesluis@gmail.com</a></p>
@@ -479,7 +491,6 @@
 			</div>
 		</div>
 	</footer>
-	</div>
 
 	<script src="/assets/js/jquery.min.js"></script>
 	<script src="/assets/js/jquery.scrollex.min.js"></script>

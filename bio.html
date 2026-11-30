@@ -441,11 +441,12 @@
 	
 		/* ── FLECHA HACIA SERVICES (como la del hero de la portada) ── */
 		.bio-scroll {
-			display: inline-flex;
+			display: flex;
 			flex-direction: column;
 			align-items: center;
+			width: fit-content;
+			margin: 2.5rem auto 0;
 			gap: 0.4rem;
-			margin-top: 2.5rem;
 			color: #ffffff;
 			font-family: var(--font-sans);
 			font-weight: 700;
@@ -468,6 +469,9 @@
 		}
 
 		.bio-scroll:hover { color: var(--blue); border-bottom: none; }
+
+		/* main.css pone los enlaces en morado al pasar el ratón; esta regla gana y deja el azul */
+		#bio-text .bio-scroll:hover { color: var(--blue) !important; }
 
 		@keyframes bio-arrow-bounce {
 			0%, 100% { transform: translateY(0); }

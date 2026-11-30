@@ -369,6 +369,11 @@
 			.footer-right .contra-embed-wrap { margin: 0 auto; }
 		}
 
+	
+		/* El contenedor #wrapper de main.css recorta el contenido y limita la altura: se libera para que el footer se vea debajo del grid */
+		html, body { height: auto !important; min-height: 100%; }
+		#wrapper { height: auto !important; min-height: 0 !important; overflow: visible !important; }
+
 	</style>
 </head>
 

@@ -388,7 +388,7 @@
 		.footer-left p {
 			margin: 0;
 			font-family: var(--font-sans);
-			font-size: 1.1rem;
+			font-size: 0.85rem;
 			font-weight: 400;
 			color: #ffffff !important;
 		}
@@ -570,8 +570,8 @@
 				padding: 0;
 			}
 			.footer-right ul.icons.alt li { display: block; margin: 0; padding: 0; }
-			.footer-right ul.icons.alt li a { width: 2rem; height: 2rem; }
-			.footer-right ul.icons.alt li a svg { width: 1.05rem; height: 1.05rem; }
+			.footer-right ul.icons.alt li a { width: 2.4rem; height: 2.4rem; }
+			.footer-right ul.icons.alt li a svg { width: 1.3rem; height: 1.3rem; }
 			.footer-right .contra-embed-wrap { zoom: 0.55; }
 		}
 
@@ -583,6 +583,16 @@
 			.footer-right { width: 100%; align-items: center; justify-content: center; }
 			.footer-right ul.icons.alt { justify-content: center; width: auto; }
 			.footer-right .contra-embed-wrap { margin: 0 auto; }
+		}
+
+	
+		/* Redes (sección de encima del calendario) en móvil: 4 en una fila */
+		@media screen and (max-width: 736px) {
+			.social-icons { flex-wrap: nowrap; gap: 0.6rem; }
+			.social-link { gap: 0.4rem; }
+			.social-link .circle { width: 2.2rem; height: 2.2rem; }
+			.social-link .circle svg { width: 0.9rem; height: 0.9rem; }
+			.social-link .name { font-size: 0.45rem; letter-spacing: 0.06em; }
 		}
 
 	</style>

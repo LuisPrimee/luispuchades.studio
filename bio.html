@@ -128,7 +128,7 @@
 		#bio-split {
 			display: grid;
 			grid-template-columns: 1fr 1fr;
-			min-height: 100vh;
+			min-height: auto;
 		}
 
 		#bio-text {
@@ -179,6 +179,8 @@
 
 		.service-grid {
 			list-style: none;
+			padding: 0;
+			margin: 0;
 			display: grid;
 			grid-template-columns: 1fr;
 			gap: 0.75rem;
@@ -287,12 +289,14 @@
 		/* ── IMAGEN ─────────────────────────────────────────────────── */
 		#bio-image {
 			position: relative;
+			aspect-ratio: 1 / 1;
+			align-self: start;
 			background-image:
 				linear-gradient(180deg, rgba(20,20,20,0.05) 0%, rgba(20,20,20,0.35) 100%),
 				var(--bio-image);
 			background-size: cover;
 			background-position: center;
-			min-height: 320px;
+			min-height: 0;
 		}
 
 		@media screen and (max-width: 900px) {
@@ -390,8 +394,8 @@
 	
 		/* ── SERVICIOS A ANCHO COMPLETO (debajo de la bio) ───────────── */
 		#bio-services-full {
-			background: var(--black);
-			padding: 0 4rem 6rem;
+			background: var(--black-soft);
+			padding: 4rem 4rem 6rem;
 		}
 
 		#bio-services-full .bio-services { margin: 0; }
@@ -399,6 +403,38 @@
 		@media screen and (max-width: 900px) {
 			#bio-services-full { padding: 0 1.75rem 3rem; }
 			#bio-services-full .bio-services { margin: 1.8rem -1.75rem; }
+		}
+
+	
+		/* ── BLOQUE FINAL (debajo de los servicios) ───────────────── */
+		#bio-rest {
+			background: var(--black-soft);
+			padding: 2rem 4rem 6rem;
+		}
+
+		#bio-rest-inner { max-width: 480px; }
+
+		#bio-rest p {
+			font-family: var(--font-sans);
+			font-size: 0.95rem;
+			line-height: 1.9;
+			color: var(--text-soft);
+			text-align: left;
+			margin-bottom: 1.3rem;
+		}
+
+		#bio-rest .bio-meta { margin-top: 2.5rem; }
+
+		/* En escritorio, título de servicios y bloque final alineados con la columna de la bio */
+		@media screen and (min-width: 901px) {
+			#bio-services-full .bio-services > .bio-eyebrow { margin-left: calc(25vw - 240px - 4rem); }
+			#bio-rest-inner { margin-left: calc(25vw - 240px - 4rem); }
+		}
+
+		@media screen and (max-width: 900px) {
+			#bio-services-full { padding: 3rem 1.75rem 3rem; }
+			#bio-rest { padding: 0 1.75rem 3rem; }
+			#bio-rest-inner { max-width: none; margin-left: 0; }
 		}
 
 	</style>
@@ -425,24 +461,8 @@
 				<span class="bio-eyebrow">Bio</span>
 				<p>I firmly believe that color is an essential element in shaping perception, conveying value, and strengthening brand identity.</p>
 				<p>I specialize in commercial color grading, using color to enhance the creative vision and bring greater intention, consistency, and impact to every image.</p>
-
 				<p>Available for freelance collaborations with brands, agencies, and creative teams.</p>
 				<p>I focus exclusively on color. If your project requires editing, VFX or sound, I'm happy to collaborate with your existing team.</p>
-
-				<div class="bio-meta">
-					<div>
-						<span>Based in</span>
-						<p>Spain</p>
-					</div>
-					<div>
-						<span>Software</span>
-						<p>DaVinci Resolve 20</p>
-					</div>
-					<div>
-						<span>Specialization</span>
-						<p>Commercial Color Grading</p>
-					</div>
-				</div>
 			</div>
 		</div>
 
@@ -479,6 +499,31 @@
 			</ul>
 		</div>
 	</section>
+
+	<!-- RESTO DE LA BIO (debajo de los servicios) -->
+	<section id="bio-rest">
+		<div id="bio-rest-inner">
+			
+				
+
+				<div class="bio-meta">
+					<div>
+						<span>Based in</span>
+						<p>Spain</p>
+					</div>
+					<div>
+						<span>Software</span>
+						<p>DaVinci Resolve 20</p>
+					</div>
+					<div>
+						<span>Specialization</span>
+						<p>Commercial Color Grading</p>
+					</div>
+				</div>
+		</div>
+	</section>
+
+	
 
 	
 

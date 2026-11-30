@@ -168,44 +168,67 @@
 
 		#bio-text p:last-of-type { margin-bottom: 0; }
 
-		/* ── SERVICIOS (iconos, mismo estilo que las redes) ─────────── */
+		/* ── SERVICIOS (tres imágenes con icono y nombre al pasar el ratón) ── */
 		.bio-services {
-			margin: 2.2rem 0 2.2rem;
+			margin: 2.2rem 0;
 		}
 
 		.bio-services .bio-eyebrow {
 			margin-bottom: 1.4rem;
 		}
 
-		.service-list {
+		.service-grid {
 			list-style: none;
 			display: grid;
-			grid-template-columns: repeat(3, 1fr);
-			gap: 1.25rem;
+			grid-template-columns: 1fr;
+			gap: 0.75rem;
 		}
 
-		.service-item {
+		.service-card {
+			position: relative;
+			aspect-ratio: 21 / 9;
+			overflow: hidden;
+		}
+
+		.service-card img {
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			display: block;
+		}
+
+		.service-overlay {
+			position: absolute;
+			inset: 0;
 			display: flex;
 			flex-direction: column;
 			align-items: center;
+			justify-content: center;
+			gap: 0.7rem;
+			padding: 0.75rem;
 			text-align: center;
-			gap: 0.9rem;
+			background: rgba(27,27,27,0.6);
+			opacity: 0;
+			transition: opacity 0.3s ease-in-out;
 		}
 
-		.service-item .circle {
-			width: 3.8rem;
-			height: 3.8rem;
+		.service-card:hover .service-overlay,
+		.service-card:focus-within .service-overlay { opacity: 1; }
+
+		.service-overlay .circle {
+			width: 3.2rem;
+			height: 3.2rem;
 			border-radius: 50%;
-			border: solid 2px rgba(255,255,255,0.7);
+			border: solid 2px rgba(255,255,255,0.8);
 			display: flex;
 			align-items: center;
 			justify-content: center;
 			color: #ffffff;
 		}
 
-		.service-item .circle svg {
-			width: 1.7rem;
-			height: 1.7rem;
+		.service-overlay .circle svg {
+			width: 1.4rem;
+			height: 1.4rem;
 			fill: none;
 			stroke: currentColor;
 			stroke-width: 1.5;
@@ -213,25 +236,27 @@
 			stroke-linejoin: round;
 		}
 
-		.service-item .circle svg .knob { fill: var(--black-soft); }
+		.service-overlay .circle svg .knob { fill: rgba(27,27,27,0.6); }
 
-		.service-item .name {
+		.service-overlay .name {
 			font-family: var(--font-sans);
 			font-weight: 700;
-			font-size: 0.6rem;
-			line-height: 1.6;
+			font-size: 0.55rem;
+			line-height: 1.5;
 			letter-spacing: 0.12em;
 			text-transform: uppercase;
 			color: #ffffff;
 		}
 
+		/* En móvil no hay ratón: el nombre y el icono se ven siempre */
 		@media screen and (max-width: 736px) {
-			.bio-services { margin: 1.8rem 0 1.8rem; }
-			.service-list { gap: 0.75rem; }
-			.service-item { gap: 0.6rem; }
-			.service-item .circle { width: 3.2rem; height: 3.2rem; }
-			.service-item .circle svg { width: 1.4rem; height: 1.4rem; }
-			.service-item .name { font-size: 0.52rem; letter-spacing: 0.08em; }
+			.bio-services { margin: 1.8rem -1.75rem; }
+			.bio-services .bio-eyebrow { margin-left: 1.75rem; }
+			.service-grid { gap: 0.5rem; }
+			.service-overlay { opacity: 1; background: rgba(27,27,27,0.5); padding: 0.4rem; gap: 0.45rem; }
+			.service-overlay .circle { width: 2.4rem; height: 2.4rem; }
+			.service-overlay .circle svg { width: 1.1rem; height: 1.1rem; }
+			.service-overlay .name { font-size: 0.45rem; letter-spacing: 0.06em; }
 		}
 
 		.bio-meta {
@@ -347,7 +372,6 @@
 			.footer-right ul.icons.alt li a { width: 2.4rem; height: 2.4rem; }
 		}
 
-	
 		/* ── LP. en círculo: el hover solo añade halo morado, las letras no cambian ── */
 		.hero-logo {
 			display: inline-flex;
@@ -361,6 +385,20 @@
 
 		@media screen and (max-width: 736px) {
 			.hero-logo { width: calc(var(--ui) * 2.4); height: calc(var(--ui) * 2.4); }
+		}
+
+	
+		/* ── SERVICIOS A ANCHO COMPLETO (debajo de la bio) ───────────── */
+		#bio-services-full {
+			background: var(--black);
+			padding: 0 4rem 6rem;
+		}
+
+		#bio-services-full .bio-services { margin: 0; }
+
+		@media screen and (max-width: 900px) {
+			#bio-services-full { padding: 0 1.75rem 3rem; }
+			#bio-services-full .bio-services { margin: 1.8rem -1.75rem; }
 		}
 
 	</style>
@@ -388,34 +426,6 @@
 				<p>I firmly believe that color is an essential element in shaping perception, conveying value, and strengthening brand identity.</p>
 				<p>I specialize in commercial color grading, using color to enhance the creative vision and bring greater intention, consistency, and impact to every image.</p>
 
-				<!-- SERVICIOS -->
-				<div class="bio-services">
-					<span class="bio-eyebrow">Services</span>
-					<ul class="service-list">
-						<li class="service-item">
-							<span class="circle" aria-hidden="true">
-								<!-- Look Development: tres círculos que se mezclan -->
-								<svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg>
-							</span>
-							<span class="name">Look Development</span>
-						</li>
-						<li class="service-item">
-							<span class="circle" aria-hidden="true">
-								<!-- Shot Matching: dos planos que coinciden -->
-								<svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="8.5" height="12" rx="1"/><rect x="13" y="6" width="8.5" height="12" rx="1"/><path d="M2.5 15 L6 11 L9 14 L11 12.5"/><path d="M13 15 L16.5 11 L19.5 14 L21.5 12.5"/></svg>
-							</span>
-							<span class="name">Shot Matching</span>
-						</li>
-						<li class="service-item">
-							<span class="circle" aria-hidden="true">
-								<!-- Final Color Refinement: ajustes finos -->
-								<svg viewBox="0 0 24 24"><path d="M4 6 H20"/><path d="M4 12 H20"/><path d="M4 18 H20"/><circle class="knob" cx="9" cy="6" r="2.2"/><circle class="knob" cx="15" cy="12" r="2.2"/><circle class="knob" cx="8" cy="18" r="2.2"/></svg>
-							</span>
-							<span class="name">Final Color Refinement</span>
-						</li>
-					</ul>
-				</div>
-
 				<p>Available for freelance collaborations with brands, agencies, and creative teams.</p>
 				<p>I focus exclusively on color. If your project requires editing, VFX or sound, I'm happy to collaborate with your existing team.</p>
 
@@ -440,6 +450,38 @@
 
 	</div>
 
+	<!-- SERVICIOS (ancho completo, debajo de la bio) -->
+	<section id="bio-services-full">
+		<div class="bio-services">
+			<span class="bio-eyebrow">Services</span>
+			<ul class="service-grid">
+				<li class="service-card">
+					<img src="images/LOOK_DEVELOPMENT.jpg" alt="Look Development" />
+					<div class="service-overlay">
+						<span class="circle" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="5"/><circle cx="15" cy="9" r="5"/><circle cx="12" cy="15" r="5"/></svg></span>
+						<span class="name">Look Development</span>
+					</div>
+				</li>
+				<li class="service-card">
+					<img src="images/COLOR_MATCHING.png" alt="Shot Matching" />
+					<div class="service-overlay">
+						<span class="circle" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="8.5" height="12" rx="1"/><rect x="13" y="6" width="8.5" height="12" rx="1"/><path d="M2.5 15 L6 11 L9 14 L11 12.5"/><path d="M13 15 L16.5 11 L19.5 14 L21.5 12.5"/></svg></span>
+						<span class="name">Shot Matching</span>
+					</div>
+				</li>
+				<li class="service-card">
+					<img src="images/FINAL_REFINEMENT.jpg" alt="Final Color Refinement" />
+					<div class="service-overlay">
+						<span class="circle" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6 H20"/><path d="M4 12 H20"/><path d="M4 18 H20"/><circle class="knob" cx="9" cy="6" r="2.2"/><circle class="knob" cx="15" cy="12" r="2.2"/><circle class="knob" cx="8" cy="18" r="2.2"/></svg></span>
+						<span class="name">Final Color Refinement</span>
+					</div>
+				</li>
+			</ul>
+		</div>
+	</section>
+
+	
+
 	<footer id="footer">
 		<div class="footer-row">
 			<div class="footer-left">
@@ -452,7 +494,7 @@
 				<ul class="icons alt">
 					<li>
 						<a href="https://www.linkedin.com/in/luis-puchades-sanchez/" target="_blank" rel="noopener" class="icon brands alt fa-linkedin" aria-label="LinkedIn">
-							<svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.630-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+							<svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
 						</a>
 					</li>
 					<li>

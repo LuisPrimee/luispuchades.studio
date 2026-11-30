@@ -496,6 +496,28 @@
 			}
 		}
 
+	
+		/* ── FOOTER MÓVIL (idéntico a contact.html) ── */
+		@media screen and (max-width: 736px) {
+			.footer-row { flex-direction: column; align-items: center; text-align: center; gap: 1.25rem; padding: 1.25rem 1.5rem !important; }
+			.footer-left { width: 100%; }
+			.footer-right { width: 100%; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; }
+			.footer-right ul.icons.alt {
+				display: flex !important;
+				flex-direction: row !important;
+				flex-wrap: nowrap;
+				justify-content: center;
+				gap: 1.1rem;
+				width: auto;
+				margin: 0;
+				padding: 0;
+			}
+			.footer-right ul.icons.alt li { display: block; margin: 0; padding: 0; }
+			.footer-right ul.icons.alt li a { width: 2.4rem; height: 2.4rem; }
+			.footer-right ul.icons.alt li a svg { width: 1.3rem; height: 1.3rem; }
+			.footer-right .contra-embed-wrap { transform: none; zoom: 0.55; margin: 0 auto; }
+		}
+
 	</style>
 </head>
 

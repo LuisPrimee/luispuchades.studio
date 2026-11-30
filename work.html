@@ -255,7 +255,7 @@
 		.footer-left p {
 			margin: 0;
 			font-family: var(--font-sans);
-			font-size: 1.1rem;
+			font-size: 0.85rem;
 			font-weight: 400;
 			color: #ffffff !important;
 		}
@@ -354,8 +354,8 @@
 				padding: 0;
 			}
 			.footer-right ul.icons.alt li { display: block; margin: 0; padding: 0; }
-			.footer-right ul.icons.alt li a { width: 2rem; height: 2rem; }
-			.footer-right ul.icons.alt li a svg { width: 1.05rem; height: 1.05rem; }
+			.footer-right ul.icons.alt li a { width: 2.4rem; height: 2.4rem; }
+			.footer-right ul.icons.alt li a svg { width: 1.3rem; height: 1.3rem; }
 			.footer-right .contra-embed-wrap { zoom: 0.55; }
 		}
 
@@ -374,11 +374,15 @@
 		html, body { height: auto !important; min-height: 100%; }
 		#wrapper { height: auto !important; min-height: 0 !important; overflow: visible !important; }
 
+	
+		/* Footer dentro de #wrapper: anular la limitación de ancho de main.css para que sea igual que en contact */
+		body #wrapper #footer { max-width: none !important; margin: 0 !important; padding: 0 !important; width: 100% !important; }
+
 	</style>
 </head>
 
-<body class="is-preload">
-	<div id="wrapper" class="fade-in">
+<body>
+	
 
 		<!-- LP. arriba a la izquierda, vuelve al inicio -->
 		<a href="/index.html" class="hero-topleft">
@@ -460,8 +464,6 @@
 			</div>
 		</section>
 
-	</div>
-
 	<footer id="footer">
 		<div class="footer-row">
 			<div class="footer-left">
@@ -496,7 +498,6 @@
 			</div>
 		</div>
 	</footer>
-
 	<script src="/assets/js/jquery.min.js"></script>
 	<script src="/assets/js/jquery.scrollex.min.js"></script>
 	<script src="/assets/js/jquery.scrolly.min.js"></script>

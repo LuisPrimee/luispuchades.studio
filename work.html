@@ -339,6 +339,26 @@
 		color: var(--purple) !important;
 	}
 
+	
+		/* ── FOOTER MÓVIL: iconos pequeños y en una sola fila ── */
+		@media screen and (max-width: 736px) {
+			.footer-right { align-items: flex-start; }
+			.footer-right ul.icons.alt {
+				display: flex !important;
+				flex-direction: row !important;
+				flex-wrap: nowrap;
+				justify-content: flex-start;
+				gap: 0.9rem;
+				width: 100%;
+				margin: 0;
+				padding: 0;
+			}
+			.footer-right ul.icons.alt li { display: block; margin: 0; padding: 0; }
+			.footer-right ul.icons.alt li a { width: 2rem; height: 2rem; }
+			.footer-right ul.icons.alt li a svg { width: 1.05rem; height: 1.05rem; }
+			.footer-right .contra-embed-wrap { zoom: 0.55; }
+		}
+
 	</style>
 </head>
 
